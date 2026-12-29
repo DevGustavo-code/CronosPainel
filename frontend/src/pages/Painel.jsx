@@ -122,7 +122,14 @@ export default function Painel({ usuario, perguntas, aoSair }) {
 
   useEffect(() => {
     let atual = true // ignora respostas de um período que já foi trocado
-    buscar(`painel.php?p=${periodo}`).then((d) => atual && setDados(d), (e) => atual && tratar(e))
+    buscar(`painel.php?p=${periodo}`).then(
+      (d) => {
+        if (!atual) return
+        setDados(d)
+        setErro('')
+      },
+      (e) => atual && tratar(e),
+    )
     return () => {
       atual = false
     }

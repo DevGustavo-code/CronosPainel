@@ -15,6 +15,7 @@ Formato: `{ "erro": "mensagem" }`
 | 403 | Redefinição de senha sem passar pelas perguntas |
 | 415 | `POST` sem JSON |
 | 422 | Dados inválidos ou credenciais incorretas |
+| 429 | Muitas tentativas de login ou recuperação |
 | 500 | Erro interno (detalhes só no log) |
 
 ## auth.php
@@ -37,6 +38,8 @@ Formato: `{ "erro": "mensagem" }`
 
 `respostas` é um objeto numerado a partir de 1: `{ "1": "...", "2": "...", "3": "..." }`.
 Maiúsculas e espaços nas pontas são ignorados.
+
+Limites por janela de 15 minutos: login, 10 por conta e IP e 50 por IP; recuperação, 5 por e-mail e 30 por IP. Um acerto zera a contagem da conta. A permissão de `redefinir` vale 10 minutos. `salvar_perguntas` só funciona se a conta ainda não tiver perguntas.
 
 Regras do cadastro: usuário de 3 a 20 caracteres sem `@`, e-mail válido, senha de 6 ou mais.
 

@@ -19,6 +19,15 @@
 - `config/db.php` não mostra mais o erro do banco na tela
 - Os serviços reiniciam sozinhos (`restart: unless-stopped`)
 
+### Segurança
+- Limite de tentativas no login e na recuperação de senha
+- Mensagem única para usuário ou senha incorretos
+- Permissão de nova senha expira em 10 minutos
+- `schema.sql` não cria mais contas de exemplo
+
+### Atenção
+- Bancos existentes precisam de `database/migracao.sql` (veja `docs/BANCO.md`)
+
 ### Removido
 - Páginas PHP de `public/` e o CSS e JavaScript antigos
 - Suporte à instalação copiando a pasta para o XAMPP

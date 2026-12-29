@@ -33,7 +33,7 @@ function Link({ para, children }) {
 
 export default function Auth({ sessao, aoMudar }) {
   const [rota, setRota] = useState(rotaAtual)
-  const [aviso, setAviso] = useState({ texto: '', erro: false })
+  const [aviso, setAviso] = useState({ texto: '', erro: false, rota: '' })
   const [enviando, setEnviando] = useState(false)
 
   useEffect(() => {
@@ -48,25 +48,25 @@ export default function Auth({ sessao, aoMudar }) {
   async function aoEnviar(evento) {
     evento.preventDefault()
     setEnviando(true)
-    setAviso({ texto: '', erro: false })
+    setAviso({ texto: '', erro: false, rota })
     try {
       await enviar('auth.php', { acao: tela.acao, ...dadosDoForm(evento.currentTarget) })
       if (rota === 'cadastro') {
         irPara('login')
-        setAviso({ texto: 'Conta criada com sucesso! Faça login.', erro: false })
+        setAviso({ texto: 'Conta criada com sucesso! Faça login.', erro: false, rota: 'login' })
       } else if (rota === 'recuperar') {
         await aoMudar()
         irPara('nova-senha')
       } else if (rota === 'nova-senha') {
         await aoMudar()
         irPara('login')
-        setAviso({ texto: 'Senha redefinida com sucesso! Faça login.', erro: false })
+        setAviso({ texto: 'Senha redefinida com sucesso! Faça login.', erro: false, rota: 'login' })
       } else {
         irPara('')
         await aoMudar()
       }
     } catch (e) {
-      setAviso({ texto: e.message, erro: true })
+      setAviso({ texto: e.message, erro: true, rota })
     } finally {
       setEnviando(false)
     }
@@ -124,7 +124,7 @@ export default function Auth({ sessao, aoMudar }) {
             </form>
           )}
 
-          {aviso.texto && (
+          {aviso.texto && aviso.rota === rota && (
             <p
               role="alert"
               className={`mt-4 rounded-lg px-3 py-2 ${aviso.erro ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary'}`}

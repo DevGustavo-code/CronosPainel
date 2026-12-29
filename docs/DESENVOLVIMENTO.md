@@ -22,7 +22,7 @@ cd frontend && npm run build
 docker compose up -d --build
 ```
 
-Ainda não há testes automatizados. Confira no navegador: cadastro, login, recuperação de senha, registro de estudo, meta e objetivos.
+Os testes com Robot Framework estão em [tests/](../tests/README.md). Eles cobrem só o login; o restante, confira no navegador: cadastro, login, recuperação de senha, registro de estudo, meta e objetivos.
 
 ## Problemas comuns
 
