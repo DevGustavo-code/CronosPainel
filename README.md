@@ -42,7 +42,7 @@
 
 <ul>
   <li>✅ Autenticação de usuários (Login / Registro / Logout)</li>
-  <li>🔐 Recuperação de senha com token seguro</li>
+  <li>🔐 Recuperação de senha com perguntas de segurança</li>
   <li>⏳ Registro de horas de estudo</li>
   <li>📊 Gráfico de produtividade (Semana / Mês / Ano)</li>
   <li>🎯 Definição de metas por período</li>
@@ -110,8 +110,7 @@ $pdo = new PDO(
 
 <ul>
   <li>Hash de senha com <code>password_hash()</code></li>
-  <li>Tokens seguros com <code>random_bytes()</code></li>
-  <li>Expiração de links de recuperação</li>
+  <li>Respostas de segurança guardadas com <code>password_hash()</code></li>
   <li>Proteção contra SQL Injection (PDO + Prepared Statements)</li>
   <li>Controle de sessão</li>
 </ul>
@@ -133,10 +132,6 @@ $pdo = new PDO(
 <h2>🐞 Problemas Comuns</h2>
 
 <ul>
-  <li>
-    <strong>❌ Table password_resets doesn't exist</strong><br>
-    → Importar corretamente o arquivo <code>schema.sql</code>
-  </li>
   <li>
     <strong>❌ Tema não persiste</strong><br>
     → Limpar cookies ou testar em aba anônima

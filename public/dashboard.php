@@ -1,6 +1,9 @@
 <?php
 session_start();
 require_once '../config/db.php';
+require_once '../controllers/perguntas.php';
+
+date_default_timezone_set('America/Sao_Paulo');
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: index.php');
@@ -8,23 +11,45 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = $_SESSION['user_id'];
+
+$periodos = [
+    'semana' => ['nome' => 'Semana', 'meta' => 'Meta da semana', 'intervalo' => 'nos últimos 7 dias'],
+    'mes'    => ['nome' => 'Mês',    'meta' => 'Meta do mês',    'intervalo' => 'neste mês'],
+    'ano'    => ['nome' => 'Ano',    'meta' => 'Meta do ano',    'intervalo' => 'neste ano'],
+];
 $periodo = $_GET['p'] ?? 'semana';
+if (!isset($periodos[$periodo])) $periodo = 'semana';
 
 //User
 $stmt = $pdo->prepare("SELECT username FROM users WHERE id = ?");
 $stmt->execute([$user_id]);
 $nomeUsuario = $stmt->fetchColumn() ?? 'Usuário';
 
+// contas antigas ainda não têm perguntas
+$stmt = $pdo->prepare("SELECT answer1 IS NULL FROM users WHERE id = ?");
+$stmt->execute([$user_id]);
+$semPerguntas = (bool) $stmt->fetchColumn();
+
 //actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Registrar horas
     if (isset($_POST['study_hours'])) {
-        $stmt = $pdo->prepare("
-            INSERT INTO study_logs (user_id, subject, hours, study_date)
-            VALUES (?, 'Estudo Geral', ?, ?)
-        ");
-        $stmt->execute([$user_id, $_POST['study_hours'], $_POST['study_date']]);
+        $materia = mb_substr(trim($_POST['subject'] ?? ''), 0, 100);
+        $horas   = (float) $_POST['study_hours'];
+        $data    = $_POST['study_date'] ?? '';
+        $dataOk  = DateTime::createFromFormat('Y-m-d', $data);
+
+        if ($materia !== '' && $horas > 0 && $horas <= 24 && $dataOk) {
+            $pdo->prepare("INSERT INTO study_logs (user_id, subject, hours, study_date) VALUES (?, ?, ?, ?)")
+                ->execute([$user_id, $materia, $horas, $data]);
+        }
+    }
+
+    // Excluir registro de estudo
+    if (isset($_POST['excluir_registro'])) {
+        $pdo->prepare("DELETE FROM study_logs WHERE id=? AND user_id=?")
+            ->execute([(int)$_POST['excluir_registro'], $user_id]);
     }
 
     // Salvar meta
@@ -46,193 +71,281 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$user_id, $_POST['plan_title']]);
     }
 
+    // Concluir objetivo
+    if (isset($_POST['completar'])) {
+        $pdo->prepare("UPDATE plans SET status='concluido' WHERE id=? AND user_id=?")
+            ->execute([(int)$_POST['completar'], $user_id]);
+    }
+
+    // Excluir objetivo
+    if (isset($_POST['excluir_plano'])) {
+        $pdo->prepare("DELETE FROM plans WHERE id=? AND user_id=?")
+            ->execute([(int)$_POST['excluir_plano'], $user_id]);
+    }
+
+    // Perguntas de segurança (contas antigas)
+    if (isset($_POST['respostas']) && respostasPreenchidas($_POST['respostas'])) {
+        $pdo->prepare("UPDATE users SET answer1=?, answer2=?, answer3=? WHERE id=?")
+            ->execute([...hashRespostas($_POST['respostas']), $user_id]);
+    }
+
     header("Location: dashboard.php?p=$periodo");
     exit;
 }
 
-// filtro de periodo
-$whereData = match ($periodo) {
-    'mes' => "MONTH(study_date) = MONTH(CURDATE()) AND YEAR(study_date)=YEAR(CURDATE())",
-    'ano' => "YEAR(study_date)=YEAR(CURDATE())",
-    default => "study_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)"
+// intervalo de datas do período escolhido
+$hoje = new DateTimeImmutable('today');
+[$inicio, $fim] = match ($periodo) {
+    'mes'   => [$hoje->modify('first day of this month'), $hoje->modify('last day of this month')],
+    'ano'   => [$hoje->setDate((int)$hoje->format('Y'), 1, 1), $hoje->setDate((int)$hoje->format('Y'), 12, 31)],
+    default => [$hoje->modify('-6 days'), $hoje],
 };
+$intervalo = [$user_id, $inicio->format('Y-m-d'), $fim->format('Y-m-d')];
+$filtro = "user_id = ? AND study_date BETWEEN ? AND ?";
 
+// horas por dia
+$stmt = $pdo->prepare("SELECT study_date, SUM(hours) FROM study_logs WHERE $filtro GROUP BY study_date");
+$stmt->execute($intervalo);
+$porDia = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
 
-// grafico
-$stmt = $pdo->prepare("
-    SELECT DATE(study_date) as rotulo, SUM(hours) total
-    FROM study_logs
-    WHERE user_id = ? AND $whereData
-    GROUP BY DATE(study_date)
-    ORDER BY study_date
-");
+// monta o gráfico incluindo os dias (ou meses) sem estudo
+$meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+$dias  = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+$grafico = [];
+for ($d = $inicio; $d <= $fim; $d = $d->modify('+1 day')) {
+    $rotulo = match ($periodo) {
+        'ano'   => $meses[(int)$d->format('n') - 1],
+        'mes'   => $d->format('d'),
+        default => $dias[(int)$d->format('w')] . ' ' . $d->format('d'),
+    };
+    $grafico[$rotulo] = ($grafico[$rotulo] ?? 0) + (float)($porDia[$d->format('Y-m-d')] ?? 0);
+}
+
+$totalHoras   = (float) array_sum($porDia);
+$diasEstudo   = count($porDia);
+$mediaPorDia  = $diasEstudo ? $totalHoras / $diasEstudo : 0;
+
+// horas por matéria
+$stmt = $pdo->prepare("SELECT subject, SUM(hours) total FROM study_logs WHERE $filtro GROUP BY subject ORDER BY total DESC");
+$stmt->execute($intervalo);
+$materias = $stmt->fetchAll();
+
+// últimos registros do período
+$stmt = $pdo->prepare("SELECT id, subject, hours, study_date FROM study_logs WHERE $filtro ORDER BY study_date DESC, id DESC LIMIT 8");
+$stmt->execute($intervalo);
+$registros = $stmt->fetchAll();
+
+// matérias já usadas (sugestões no formulário)
+$stmt = $pdo->prepare("SELECT DISTINCT subject FROM study_logs WHERE user_id = ? ORDER BY subject");
 $stmt->execute([$user_id]);
-$grafico = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-$labels = array_column($grafico, 'rotulo');
-$values = array_column($grafico, 'total');
-
-// relatorio
-$stmt = $pdo->prepare("
-    SELECT SUM(hours) total
-    FROM study_logs
-    WHERE user_id = ? AND $whereData
-");
-$stmt->execute([$user_id]);
-$totalHoras = round($stmt->fetchColumn() ?? 0, 1);
+$sugestoes = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
 // meta
-$stmt = $pdo->prepare("
-    SELECT hours FROM goals
-    WHERE user_id = ? AND period = ?
-");
+$stmt = $pdo->prepare("SELECT hours FROM goals WHERE user_id = ? AND period = ?");
 $stmt->execute([$user_id, $periodo]);
-$metaDefinida = $stmt->fetchColumn() ?? 0;
+$meta = (int) $stmt->fetchColumn();
+$progresso = $meta > 0 ? min($totalHoras / $meta * 100, 100) : 0;
 
-$progresso = $metaDefinida > 0 ? min(($totalHoras / $metaDefinida) * 100, 100) : 0;
-
-// planejamento
-if (isset($_GET['completar'])) {
-    $pdo->prepare("UPDATE plans SET status='concluido' WHERE id=? AND user_id=?")
-        ->execute([(int)$_GET['completar'], $user_id]);
-    header("Location: dashboard.php?p=$periodo");
-    exit;
-}
-
-if (isset($_GET['excluir_plano'])) {
-    $pdo->prepare("DELETE FROM plans WHERE id=? AND user_id=?")
-        ->execute([(int)$_GET['excluir_plano'], $user_id]);
-    header("Location: dashboard.php?p=$periodo");
-    exit;
-}
-
-$stmt = $pdo->prepare("
-    SELECT id, description, status
-    FROM plans
-    WHERE user_id = ?
-    ORDER BY id DESC
-");
+// objetivos: pendentes primeiro
+$stmt = $pdo->prepare("SELECT id, description, status FROM plans WHERE user_id = ? ORDER BY status, id DESC");
 $stmt->execute([$user_id]);
-$plans = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?>
+$plans = $stmt->fetchAll();
 
+function e($texto) { return htmlspecialchars($texto); }
+
+// 2.5 -> "2h30"
+function horas($valor) {
+    $min = (int) round($valor * 60);
+    return intdiv($min, 60) . 'h' . ($min % 60 ? sprintf('%02d', $min % 60) : '');
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cronos Dashboard</title>
+    <title>Cronos Painel</title>
     <link rel="stylesheet" href="../assets/css/dashboard.css">
-     <link rel="icon" href="../assets/img/image.png">
+    <link rel="icon" href="../assets/img/image.png">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="<?= ($_COOKIE['theme'] ?? '') === 'light' ? 'light-theme' : '' ?>">
-<header>
-    <h2>CRONOS <span>DASHBOARD</span></h2>
-    <div class="user-menu">
-        <button id="theme-toggle" class="btn-secondary">Mudar Tema</button>
-        <span>Olá, <strong><?= htmlspecialchars($nomeUsuario) ?></strong></span>
-        <a href="logout.php" class="btn-secondary">Sair</a>
+
+<header class="topo">
+    <h1>CRONOS <span>PAINEL</span></h1>
+    <div class="usuario">
+        <span>Olá, <strong><?= e($nomeUsuario) ?></strong></span>
+        <button id="theme-toggle" class="btn btn-fantasma">Tema</button>
+        <a href="logout.php" class="btn btn-fantasma">Sair</a>
     </div>
 </header>
 
-<div class="main-grid">
-    <section class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>Produtividade</h3>
-            <div class="filter-group">
-                <a href="?p=semana" class="btn-mini <?= $periodo=='semana'?'active':'' ?>">Semana</a>
-                <a href="?p=mes" class="btn-mini <?= $periodo=='mes'?'active':'' ?>">Mês</a>
-                <a href="?p=ano" class="btn-mini <?= $periodo=='ano'?'active':'' ?>">Ano</a>
-            </div>
-        </div>
-        <div style="height:250px;"><canvas id="weeklyChart"></canvas></div>
-        <button class="btn-action" onclick="abrirModal('modalHoras')" style="margin-top:15px;">+ REGISTRAR ESTUDO</button>
-    </section>
+<main class="pagina">
 
-    <section class="card">
-        <h3>Relatório & Metas</h3>
-        <div class="report-item"><span>Total Estudado:</span> <strong><?= $totalHoras ?>h</strong></div>
-        
-        <div style="margin-top:20px;">
-            <div style="display:flex; justify-content:space-between; font-size:13px;">
-                <span>Meta (<?= ucfirst($periodo) ?>):</span>
-                <strong><?= $totalHoras ?>/<?= $metaDefinida ?>h</strong>
-            </div>
-            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:<?= $progresso ?>%"></div></div>
-            <small style="color:var(--text-sub)">Progresso: <?= round($progresso) ?>%</small>
-        </div>
-        
-        <button class="btn-secondary" onclick="abrirModal('modalMeta')" style="width:100%; margin-top:15px;">DEFINIR META</button>
-    </section>
+    <?php if ($semPerguntas): ?>
+    <div class="aviso">
+        <span>Cadastre suas perguntas de segurança para poder recuperar a senha.</span>
+        <button class="btn btn-fantasma" data-abrir="modalPerguntas">Cadastrar</button>
+    </div>
+    <?php endif; ?>
 
-  <section class="card">
-    <h3>Planejamento</h3>
-    <ul style="list-style:none; margin-bottom:15px;">
-        <?php if(empty($plans)): ?>
-            <li style="color:var(--text-sub);">Nenhum objetivo cadastrado.</li>
-        <?php else: ?>
-            <?php foreach($plans as $p): ?>
-                <li style="padding:10px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-                    <span style="<?= $p['status'] === 'concluido' ? 'text-decoration: line-through; color: var(--text-sub);' : '' ?>">
-                        <?= htmlspecialchars($p['description']) ?>
-                    </span>
-
-                    <div style="display:flex; gap:10px;">
-                        <?php if($p['status'] !== 'concluido'): ?>
-                            <a href="?completar=<?= $p['id'] ?>" title="Concluir" style="color:#00ff88; text-decoration:none;">✓</a>
-                        <?php endif; ?>
-                        <a href="?excluir_plano=<?= $p['id'] ?>" title="Excluir" style="color:#ff4d4d; text-decoration:none;">✕</a>
-                    </div>
-                </li>
+    <div class="barra">
+        <nav class="abas" aria-label="Período">
+            <?php foreach ($periodos as $chave => $info): ?>
+                <a href="?p=<?= $chave ?>" class="<?= $chave === $periodo ? 'ativa' : '' ?>"><?= $info['nome'] ?></a>
             <?php endforeach; ?>
-        <?php endif; ?>
-    </ul>
-    <button class="btn-action" onclick="abrirModal('modalPlan')">NOVO OBJETIVO</button>
-</section>
+        </nav>
+        <button class="btn btn-principal" data-abrir="modalHoras">+ Registrar estudo</button>
+    </div>
 
-</div>
+    <section class="resumo">
+        <article class="card">
+            <h2>Estudado <?= $periodos[$periodo]['intervalo'] ?></h2>
+            <p class="numero"><?= horas($totalHoras) ?></p>
+            <p class="detalhe">
+                <?= $diasEstudo ? $diasEstudo . ($diasEstudo > 1 ? ' dias' : ' dia') . ' com estudo · média de ' . horas($mediaPorDia) : 'Nenhum estudo registrado' ?>
+            </p>
+        </article>
 
-<div id="modalHoras" class="modal"><div class="modal-content card">
-    <h3>Registrar Estudo</h3>
+        <article class="card">
+            <div class="card-topo">
+                <h2><?= $periodos[$periodo]['meta'] ?></h2>
+                <button class="btn-link" data-abrir="modalMeta"><?= $meta ? 'Alterar' : 'Definir' ?></button>
+            </div>
+            <p class="numero"><?= $meta ? round($progresso) . '%' : '—' ?></p>
+            <div class="trilho"><div style="width:<?= $progresso ?>%"></div></div>
+            <p class="detalhe">
+                <?php if (!$meta): ?>Defina uma meta para acompanhar o progresso
+                <?php elseif ($totalHoras >= $meta): ?>Meta de <?= $meta ?>h alcançada!
+                <?php else: ?>Faltam <?= horas($meta - $totalHoras) ?> de <?= $meta ?>h
+                <?php endif; ?>
+            </p>
+        </article>
+    </section>
+
+    <section class="colunas">
+        <article class="card">
+            <h2>Horas por <?= $periodo === 'ano' ? 'mês' : 'dia' ?></h2>
+            <div class="grafico"><canvas id="grafico"></canvas></div>
+        </article>
+
+        <article class="card">
+            <h2>Por matéria</h2>
+            <?php if (!$materias): ?>
+                <p class="vazio">As matérias aparecem aqui depois do primeiro registro.</p>
+            <?php endif; ?>
+            <ul class="materias">
+                <?php foreach ($materias as $m): ?>
+                <li>
+                    <div><span><?= e($m['subject']) ?></span><strong><?= horas($m['total']) ?></strong></div>
+                    <div class="trilho"><div style="width:<?= $m['total'] / $materias[0]['total'] * 100 ?>%"></div></div>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+        </article>
+    </section>
+
+    <section class="colunas">
+        <article class="card">
+            <h2>Últimos registros</h2>
+            <?php if (!$registros): ?>
+                <p class="vazio">Nada registrado <?= $periodos[$periodo]['intervalo'] ?>.</p>
+            <?php endif; ?>
+            <ul class="lista">
+                <?php foreach ($registros as $r): ?>
+                <li>
+                    <time><?= date('d/m', strtotime($r['study_date'])) ?></time>
+                    <span class="texto"><?= e($r['subject']) ?></span>
+                    <strong><?= horas($r['hours']) ?></strong>
+                    <form method="POST" onsubmit="return confirm('Excluir este registro?')">
+                        <button name="excluir_registro" value="<?= $r['id'] ?>" class="btn-icone perigo" title="Excluir">✕</button>
+                    </form>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+        </article>
+
+        <article class="card">
+            <h2>Objetivos</h2>
+            <form method="POST" class="linha-form">
+                <input type="text" name="plan_title" placeholder="Novo objetivo" maxlength="200" required>
+                <button class="btn btn-fantasma">Adicionar</button>
+            </form>
+            <?php if (!$plans): ?>
+                <p class="vazio">Nenhum objetivo cadastrado.</p>
+            <?php endif; ?>
+            <ul class="lista">
+                <?php foreach ($plans as $p): $feito = $p['status'] === 'concluido'; ?>
+                <li class="<?= $feito ? 'feito' : '' ?>">
+                    <span class="texto"><?= e($p['description']) ?></span>
+                    <form method="POST">
+                        <?php if (!$feito): ?>
+                            <button name="completar" value="<?= $p['id'] ?>" class="btn-icone ok" title="Concluir">✓</button>
+                        <?php endif; ?>
+                        <button name="excluir_plano" value="<?= $p['id'] ?>" class="btn-icone perigo" title="Excluir">✕</button>
+                    </form>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+        </article>
+    </section>
+</main>
+
+<dialog id="modalHoras">
+    <h2>Registrar estudo</h2>
     <form method="POST">
-        <input type="date" name="study_date" class="dark-input" value="<?= date('Y-m-d') ?>" required>
-        <input type="number" name="study_hours" step="0.5" class="dark-input" placeholder="Horas" required>
-        <button type="submit" class="btn-action">Salvar</button>
-        <button type="button" class="btn-secondary" onclick="fecharModal('modalHoras')">Cancelar</button>
+        <label>Matéria
+            <input type="text" name="subject" list="materias" maxlength="100" placeholder="Ex: PHP" autocomplete="off" required>
+        </label>
+        <datalist id="materias">
+            <?php foreach ($sugestoes as $s): ?><option value="<?= e($s) ?>"><?php endforeach; ?>
+        </datalist>
+        <label>Horas
+            <input type="number" name="study_hours" min="0.25" max="24" step="0.25" placeholder="Ex: 1.5" required>
+        </label>
+        <label>Data
+            <input type="date" name="study_date" value="<?= $hoje->format('Y-m-d') ?>" max="<?= $hoje->format('Y-m-d') ?>" required>
+        </label>
+        <div class="acoes">
+            <button type="button" class="btn btn-fantasma" data-fechar>Cancelar</button>
+            <button class="btn btn-principal">Salvar</button>
+        </div>
     </form>
-</div></div>
+</dialog>
 
-<div id="modalMeta" class="modal"><div class="modal-content card">
-    <h3>Definir Meta (<?= ucfirst($periodo) ?>)</h3>
+<dialog id="modalMeta">
+    <h2><?= $periodos[$periodo]['meta'] ?></h2>
     <form method="POST">
-        <input type="number" name="new_goal" class="dark-input" placeholder="Horas desejadas" required>
+        <label>Horas desejadas
+            <input type="number" name="new_goal" min="1" value="<?= $meta ?: '' ?>" required>
+        </label>
         <input type="hidden" name="goal_period" value="<?= $periodo ?>">
-        <button type="submit" class="btn-action">Definir</button>
-        <button type="button" class="btn-secondary" onclick="fecharModal('modalMeta')">Cancelar</button>
+        <div class="acoes">
+            <button type="button" class="btn btn-fantasma" data-fechar>Cancelar</button>
+            <button class="btn btn-principal">Salvar</button>
+        </div>
     </form>
-</div></div>
+</dialog>
 
-<div id="modalPlan" class="modal"><div class="modal-content card">
-    <h3>Novo Objetivo</h3>
+<?php if ($semPerguntas): ?>
+<dialog id="modalPerguntas">
+    <h2>Perguntas de segurança</h2>
     <form method="POST">
-        <input type="text" name="plan_title" class="dark-input" placeholder="Ex: Terminar curso de PHP" required>
-        <button type="submit" class="btn-action">Adicionar</button>
-        <button type="button" class="btn-secondary" onclick="fecharModal('modalPlan')">Cancelar</button>
+        <?php foreach (PERGUNTAS as $n => $pergunta): ?>
+        <label><?= $pergunta ?>
+            <input type="text" name="respostas[<?= $n ?>]" autocomplete="off" required>
+        </label>
+        <?php endforeach; ?>
+        <div class="acoes">
+            <button type="button" class="btn btn-fantasma" data-fechar>Cancelar</button>
+            <button class="btn btn-principal">Salvar</button>
+        </div>
     </form>
-</div></div>
+</dialog>
+<?php endif; ?>
 
 <script>
-    const ctx = document.getElementById('weeklyChart').getContext('2d');
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: <?= json_encode($labels) ?>,
-            datasets: [{ label: 'Horas', data: <?= json_encode($values) ?>, backgroundColor: '#00d4ff', borderRadius: 5 }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
-    });
-
+    const dadosGrafico = <?= json_encode(['rotulos' => array_map('strval', array_keys($grafico)), 'valores' => array_values($grafico)]) ?>;
 </script>
 <script src="../assets/js/dashboard.js"></script>
 </body>

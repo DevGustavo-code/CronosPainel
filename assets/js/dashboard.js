@@ -1,43 +1,42 @@
-// tema/theme
-document.addEventListener('DOMContentLoaded', () => {
-    const btn = document.getElementById('theme-toggle');
+// Gráfico
+const cor = nome => getComputedStyle(document.body).getPropertyValue(nome).trim();
+let grafico = null;
 
-    btn.addEventListener('click', () => {
-        document.body.classList.toggle('light-theme');
+function desenharGrafico() {
+    if (typeof Chart === 'undefined') return; // sem internet, o resto continua funcionando
+    if (grafico) grafico.destroy();
 
-        const theme = document.body.classList.contains('light-theme')
-            ? 'light'
-            : 'dark';
-
-        document.cookie = `theme=${theme}; path=/; max-age=31536000`;
+    grafico = new Chart(document.getElementById('grafico'), {
+        type: 'bar',
+        data: {
+            labels: dadosGrafico.rotulos,
+            datasets: [{ label: 'Horas', data: dadosGrafico.valores, backgroundColor: cor('--primary'), borderRadius: 4, maxBarThickness: 40 }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false }, ticks: { color: cor('--text-sub') } },
+                y: { beginAtZero: true, suggestedMax: 4, border: { display: false }, grid: { color: cor('--border') }, ticks: { color: cor('--text-sub') } }
+            }
+        }
     });
+}
+desenharGrafico();
+
+// Tema
+document.getElementById('theme-toggle').addEventListener('click', () => {
+    const claro = document.body.classList.toggle('light-theme');
+    document.cookie = `theme=${claro ? 'light' : 'dark'}; path=/; max-age=31536000`;
+    desenharGrafico();
 });
-// Inicialização do Grafico
 
-function updateChartColors(isLight) {
-    const gridColor = isLight ? '#e4e6eb' : '#2d2d3a';
-    const textColor = isLight ? '#606770' : '#888';
-    
-    weeklyChart.options.scales.y.grid.color = gridColor;
-    weeklyChart.options.scales.y.ticks.color = textColor;
-    weeklyChart.options.scales.x.ticks.color = textColor;
-    weeklyChart.update();
-}
+// Modais
+document.querySelectorAll('[data-abrir]').forEach(botao =>
+    botao.addEventListener('click', () => document.getElementById(botao.dataset.abrir).showModal()));
 
-// Funções dos Modais
-function abrirModal(id) {
-    const modal = document.getElementById(id);
-    modal.classList.add('active');
-}
-
-function fecharModal(id) {
-    const modal = document.getElementById(id);
-    modal.classList.remove('active');
-}
-
-// Fechar
-window.onclick = function(event) {
-    if (event.target.classList.contains('modal')) {
-        event.target.classList.remove('active');
-    }
-};
+document.querySelectorAll('dialog').forEach(modal =>
+    modal.addEventListener('click', e => {
+        // fecha no "Cancelar" ou clicando fora
+        if (e.target === modal || e.target.hasAttribute('data-fechar')) modal.close();
+    }));

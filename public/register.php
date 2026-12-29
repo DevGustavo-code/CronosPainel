@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once '../controllers/perguntas.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $usuario   = trim($_POST['usuario'] ?? '');
@@ -25,9 +26,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    $respostas = $_POST['respostas'] ?? [];
+    if (!respostasPreenchidas($respostas)) {
+        $_SESSION['erro'] = 'Responda as três perguntas de segurança.';
+        header('Location: register.php');
+        exit;
+    }
+
     require_once '../controllers/auth.php';
 
-    $resultado = register($usuario, $email, $senha);
+    $resultado = register($usuario, $email, $senha, $respostas);
 
     if ($resultado === true) {
         $_SESSION['sucesso'] = 'Conta criada com sucesso! Faça login.';
@@ -77,6 +85,15 @@ unset($_SESSION['erro'], $_SESSION['sucesso']);
                 <input type="password" name="confirmar" required>
                 <label>Confirmar Senha</label>
             </div>
+
+            <p>Perguntas para recuperar a senha</p>
+
+            <?php foreach (PERGUNTAS as $n => $pergunta): ?>
+            <div class="question-group">
+                <label for="r<?= $n ?>"><?= $pergunta ?></label>
+                <input type="text" name="respostas[<?= $n ?>]" id="r<?= $n ?>" autocomplete="off" required>
+            </div>
+            <?php endforeach; ?>
 
             <button type="submit">Cadastrar Agora</button>
 

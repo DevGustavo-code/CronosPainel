@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/perguntas.php';
 // login
 function login($usuario, $senha) {
     global $pdo;
@@ -29,7 +30,7 @@ function login($usuario, $senha) {
 }
 
 // registro
-function register($username, $email, $senha) {
+function register($username, $email, $senha, array $respostas) {
     global $pdo;
 
     // Verifica se usuario ou email existem
@@ -47,14 +48,18 @@ function register($username, $email, $senha) {
 
     $hash = password_hash($senha, PASSWORD_DEFAULT);
 
-    $sql = "INSERT INTO users (username, email, password)
-            VALUES (:username, :email, :password)";
+    $sql = "INSERT INTO users (username, email, password, answer1, answer2, answer3)
+            VALUES (:username, :email, :password, :r1, :r2, :r3)";
+    [$r1, $r2, $r3] = hashRespostas($respostas);
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         ':username' => $username,
         ':email' => $email,
-        ':password' => $hash
+        ':password' => $hash,
+        ':r1' => $r1,
+        ':r2' => $r2,
+        ':r3' => $r3
     ]);
 
     return true;

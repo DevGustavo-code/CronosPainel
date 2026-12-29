@@ -2,29 +2,10 @@
 session_start();
 require_once '../config/db.php';
 
-$token = $_GET['token'] ?? $_POST['token'] ?? '';
-$erro = '';
+$userId = $_SESSION['reset_user_id'] ?? null;
+$valido = $userId !== null;
+$erro = $valido ? '' : 'Responda as perguntas de segurança primeiro.';
 $sucesso = '';
-$valido = false;
-
-if ($token) {
-    $sql = "SELECT pr.id, pr.user_id, pr.expires_at
-            FROM password_resets pr
-            WHERE pr.token = :token
-            LIMIT 1";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':token', $token);
-    $stmt->execute();
-    $reset = $stmt->fetch();
-
-    if ($reset && strtotime($reset['expires_at']) > time()) {
-        $valido = true;
-    } else {
-        $erro = 'Link inválido ou expirado.';
-    }
-} else {
-    $erro = 'Token não informado.';
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valido) {
 
@@ -45,14 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valido) {
         $sql = "UPDATE users SET password = :senha WHERE id = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':senha', $hash);
-        $stmt->bindParam(':id', $reset['user_id']);
+        $stmt->bindParam(':id', $userId);
         $stmt->execute();
 
-        // Remove token
-        $sql = "DELETE FROM password_resets WHERE id = :id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':id', $reset['id']);
-        $stmt->execute();
+        unset($_SESSION['reset_user_id']);
 
         $sucesso = 'Senha redefinida com sucesso! Você já pode fazer login.';
         $valido = false;
@@ -72,7 +49,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valido) {
 
 <div class="login-container">
     <form method="POST">
-    <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
         <h2>CRONOS <span>NOVA SENHA</span></h2>
 
         <?php if ($erro): ?>
@@ -98,6 +74,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valido) {
             </div>
 
             <button type="submit">Redefinir Senha</button>
+        <?php endif; ?>
+
+        <?php if (!$valido && !$sucesso): ?>
+            <p><a href="recover.php">Recuperar senha</a></p>
         <?php endif; ?>
     </form>
 </div>

@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <div class="footer-links">
-            <p>Esqueceu sua senha? <a href="recuver.php">Recuperar</a></p>
+            <p>Esqueceu sua senha? <a href="recover.php">Recuperar</a></p>
             <p>Não tem uma conta? <a href="register.php">Criar conta</a></p>
         </div>
     </form>

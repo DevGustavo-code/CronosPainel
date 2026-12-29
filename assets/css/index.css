@@ -68,7 +68,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 20px 0;
     transition: background 0.3s, color 0.3s;
 }
 
@@ -147,6 +148,31 @@ p {
     top: -15px;
     font-size: 0.8em;
     color: var(--primary);
+}
+
+
+.question-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.question-group label {
+    color: var(--text-sub);
+    font-size: 0.85em;
+}
+
+.question-group input {
+    width: 100%;
+    padding: 8px 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    outline: none;
+    color: var(--text-main);
+}
+
+.question-group input:focus {
+    border-bottom-color: var(--primary);
 }
 
 

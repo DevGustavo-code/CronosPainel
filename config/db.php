@@ -1,8 +1,8 @@
 <?php
-$host = 'localhost';
-$db   = 'cronos';
-$user = 'root';
-$pass = ''; 
+$host = getenv('DB_HOST') ?: 'localhost';
+$db   = getenv('DB_NAME') ?: 'cronos';
+$user = getenv('DB_USER') ?: 'root';
+$pass = getenv('DB_PASS') ?: '';
 
 try {
     $pdo = new PDO(
