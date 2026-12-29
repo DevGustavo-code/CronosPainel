@@ -3,8 +3,7 @@ services:
     build: .
     ports:
       - "127.0.0.1:8080:80"
-    volumes:
-      - .:/var/www/html:ro,z
+    restart: unless-stopped
     environment:
       DB_HOST: db
       DB_NAME: cronos
@@ -16,6 +15,7 @@ services:
 
   db:
     image: mariadb:11
+    restart: unless-stopped
     environment:
       MARIADB_DATABASE: cronos
       MARIADB_USER: cronos
