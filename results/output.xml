@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.3 on linux)" generated="2026-12-29T13:14:33.016082" rpa="false" schemaversion="5">
+<suite id="s1" name="CronosPainel" source="/home/gustavoNexZtech/Documentos/CronosPainel">
+<suite id="s1-s1" name="Tests" source="/home/gustavoNexZtech/Documentos/CronosPainel/tests">
+<suite id="s1-s1-s1" name="Login" source="/home/gustavoNexZtech/Documentos/CronosPainel/tests/login.robot">
+<kw name="Open Browser" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-12-29T13:14:33.629835" level="INFO">Opening browser 'firefox' to base url 'http://localhost:8080'.</msg>
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-29T13:14:33.628558" elapsed="5.799105"/>
+</kw>
+<test id="s1-s1-s1-t1" name="CT006 - Alterando senha com email incoreto" line="68">
+<kw name="Ir para o login" type="SETUP">
+<kw name="Delete All Cookies" owner="SeleniumLibrary">
+<doc>Deletes all cookies.</doc>
+<status status="PASS" start="2026-12-29T13:14:39.446477" elapsed="0.019990"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-29T13:14:39.469404" level="INFO">Opening url 'http://localhost:8080/#/login'</msg>
+<arg>${URL}/#/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-29T13:14:39.467079" elapsed="0.122473"/>
+</kw>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-12-29T13:14:39.590160" elapsed="0.526910"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>name:usuario</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-29T13:14:40.117778" elapsed="0.398868"/>
+</kw>
+<status status="PASS" start="2026-12-29T13:14:39.442711" elapsed="1.074389"/>
+</kw>
+<kw name="Alterar Senha com valores incorretos">
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2026-12-29T13:14:40.521039" level="INFO">Clicking link 'Esqueceu a senha?'.</msg>
+<arg>Esqueceu a senha?</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T13:14:40.519726" elapsed="0.136922"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>name:email</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-29T13:14:40.660088" elapsed="0.037654"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-29T13:14:40.700125" level="INFO">Typing text 'vasco@gmail.com' into text field 'name:email'.</msg>
+<arg>name:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T13:14:40.698779" elapsed="0.090878"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-29T13:14:40.790924" level="INFO">Typing text 'Rex' into text field 'name:resposta1'.</msg>
+<arg>name:resposta1</arg>
+<arg>${pet}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T13:14:40.790118" elapsed="0.111025"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-29T13:14:40.904727" level="INFO">Typing text 'Fordlandia' into text field 'name:resposta2'.</msg>
+<arg>name:resposta2</arg>
+<arg>${cidade}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T13:14:40.902783" elapsed="0.150336"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-29T13:14:41.054791" level="INFO">Typing text 'Ford' into text field 'name:resposta3'.</msg>
+<arg>name:resposta3</arg>
+<arg>${escola}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T13:14:41.053800" elapsed="0.073738"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-29T13:14:41.132364" level="INFO">Clicking button 'Continuar'.</msg>
+<arg>Continuar</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T13:14:41.128526" elapsed="0.305913"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>E-mail ou respostas incorretos.</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T13:14:41.435080" elapsed="0.017566"/>
+</kw>
+<arg>vasco@gmail.com</arg>
+<arg>Rex</arg>
+<arg>Fordlandia</arg>
+<arg>Ford</arg>
+<status status="PASS" start="2026-12-29T13:14:40.518098" elapsed="0.935774"/>
+</kw>
+<status status="PASS" start="2026-12-29T13:14:39.429545" elapsed="2.024982"/>
+</test>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-29T13:14:41.465985" elapsed="1.922583"/>
+</kw>
+<status status="PASS" start="2026-12-29T13:14:33.149691" elapsed="10.239139"/>
+</suite>
+<status status="PASS" start="2026-12-29T13:14:33.139812" elapsed="10.254671"/>
+</suite>
+<status status="PASS" start="2026-12-29T13:14:33.030999" elapsed="10.369050"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="CronosPainel" id="s1" pass="1" fail="0" skip="0">CronosPainel</stat>
+<stat name="Tests" id="s1-s1" pass="1" fail="0" skip="0">CronosPainel.Tests</stat>
+<stat name="Login" id="s1-s1-s1" pass="1" fail="0" skip="0">CronosPainel.Tests.Login</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -60,6 +60,7 @@ Para parar: `docker compose down` (os dados são mantidos).
 | [Banco de dados](docs/BANCO.md) | Tabelas, backup e reinício |
 | [Desenvolvimento](docs/DESENVOLVIMENTO.md) | Ambiente local e problemas comuns |
 | [Segurança e publicação](docs/SEGURANCA.md) | Proteções e o que falta para produção |
+| [Testes automatizados](tests/README.md) | Robot Framework: instalação, casos e manutenção |
 | [Front-end](frontend/README.md) | Organização do código React |
 | [Histórico de mudanças](CHANGELOG.md) | O que mudou na migração |
 
@@ -69,7 +70,7 @@ Para parar: `docker compose down` (os dados são mantidos).
 - Modo Pomodoro no cronômetro
 - Categorias de matérias
 - Perfil do usuário
-- Testes automatizados
+- Testes automatizados do painel
 
 <h2>👨‍💻 Autor</h2>
 
