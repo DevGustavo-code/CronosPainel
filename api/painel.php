@@ -14,7 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $materia = mb_substr(trim(texto($dados, 'materia')), 0, 100);
             $horas   = (float) texto($dados, 'horas');
             $data    = texto($dados, 'data');
-            $dataOk  = DateTime::createFromFormat('Y-m-d', $data);
+            // rejeita datas impossíveis, como 31/02
+            $dataOk  = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $data, $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]);
             if ($materia === '' || $horas <= 0 || $horas > 24 || !$dataOk) erro('Confira matéria, horas e data.');
             $pdo->prepare("INSERT INTO study_logs (user_id, subject, hours, study_date) VALUES (?, ?, ?, ?)")
                 ->execute([$user_id, $materia, $horas, $data]);
@@ -27,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         case 'salvar_meta':
             $periodo = texto($dados, 'periodo');
             $horas   = (int) texto($dados, 'horas');
-            if (!in_array($periodo, PERIODOS, true) || $horas < 1) erro('Meta inválida.');
+            if (!in_array($periodo, PERIODOS, true) || $horas < 1 || $horas > 8784) erro('Meta inválida.'); // 8784 = horas de um ano
             $pdo->prepare("INSERT INTO goals (user_id, period, hours) VALUES (?, ?, ?)
                            ON DUPLICATE KEY UPDATE hours = VALUES(hours)")
                 ->execute([$user_id, $periodo, $horas]);
@@ -51,8 +52,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         case 'salvar_perguntas':
             $r = respostas($dados);
             if (!respostasPreenchidas($r)) erro('Responda as três perguntas de segurança.');
-            $pdo->prepare("UPDATE users SET answer1=?, answer2=?, answer3=? WHERE id=?")
-                ->execute([...hashRespostas($r), $user_id]);
+            // só cadastra quando ainda não existem: uma sessão aberta não troca as respostas
+            $stmt = $pdo->prepare("UPDATE users SET answer1=?, answer2=?, answer3=? WHERE id=? AND answer1 IS NULL");
+            $stmt->execute([...hashRespostas($r), $user_id]);
+            if (!$stmt->rowCount()) erro('As perguntas já estão cadastradas.');
             break;
 
         default:

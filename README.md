@@ -36,6 +36,8 @@ cd CronosPainel
 docker compose up -d --build
 ```
 
+Se você já usava a versão anterior, [atualize o banco](docs/BANCO.md#atualizar-um-banco-da-versão-anterior).
+
 Acesse **http://localhost:8080** e crie sua conta. O banco é criado na primeira execução.
 
 Para parar: `docker compose down` (os dados são mantidos).

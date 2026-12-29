@@ -17,12 +17,10 @@ function login($usuario, $senha) {
 
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if (!$user) {
-        return "Usuário não encontrado.";
-    }
-
-    if (!password_verify($senha, $user['password'])) {
-        return "Senha incorreta.";
+    // mesma mensagem e mesmo tempo de resposta, exista a conta ou não
+    $hash = $user['password'] ?? '$2y$10$mmnLQpPLTUMaNbra4ELEc.me/zlGzQgFkdMXYRaMfMpCKE.smslau';
+    if (!password_verify($senha, $hash) || !$user) {
+        return "Usuário ou senha incorretos.";
     }
 
   

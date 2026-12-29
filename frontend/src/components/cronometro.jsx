@@ -8,6 +8,8 @@ import { horas } from '@/lib/format'
 const ZERADO = { materia: '', acumulado: 0, desde: null }
 const MINIMO = 60_000
 const MAXIMO = 24 * 3_600_000
+// acima disso é provável que o cronômetro tenha sido esquecido ligado
+const CONFIRMAR = 6 * 3_600_000
 
 // guarda o horário de início, e não uma contagem: fechar a aba não perde tempo
 function ler(chave) {
@@ -70,6 +72,9 @@ export default function Cronometro({ usuario, sugestoes, aoSalvar }) {
       return setAviso({ texto: 'Estude pelo menos 1 minuto antes de salvar.', erro: true })
     }
     const total = Math.round((Math.min(decorrido, MAXIMO) / 3_600_000) * 100) / 100
+    if (decorrido > CONFIRMAR && !window.confirm(`Registrar ${horas(total)} de estudo? Se o cronômetro ficou ligado sem querer, cancele e zere.`)) {
+      return
+    }
     setSalvando(true)
     try {
       await aoSalvar({

@@ -9,16 +9,23 @@ MariaDB 11, banco `cronos`. A estrutura está em `database/schema.sql`.
 | `goals` | Meta por período | Uma por usuário e período; sem chave estrangeira |
 | `plans` | Objetivos | A coluna `type` não é usada |
 | `contents` | Não usada pelo app | |
+| `tentativas` | Contagem para o limite de tentativas | Chave em hash |
 
 Ao excluir um usuário, `study_logs`, `plans` e `contents` são apagados juntos. As linhas de `goals` precisam ser apagadas à parte.
 
-## Dados de exemplo
+## Atualizar um banco da versão anterior
 
-O `schema.sql` veio de uma exportação do phpMyAdmin e **insere duas contas e alguns registros de exemplo**. Remova os blocos `INSERT` antes de publicar o sistema.
+O `schema.sql` só é aplicado na criação do volume `db_data`. Para um banco que já existe, rode a migração **antes de usar a nova versão**:
 
-## Quando o schema é aplicado
+```bash
+docker compose exec -T db mariadb -ucronos -pcronos cronos < database/migracao.sql
+```
 
-Somente na criação do volume `db_data`. Alterar o arquivo depois não muda um banco existente: aplique o SQL manualmente.
+Ela adiciona as respostas de segurança em `users` e cria a tabela `tentativas`, sem apagar dados. Pode ser repetida.
+
+## Contas de exemplo
+
+Instalações novas começam sem usuários. Bancos criados antes podem ainda ter as duas contas de exemplo (`gustavo` e `Roberto`): exclua-as se não forem suas.
 
 ## Comandos
 

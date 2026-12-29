@@ -45,14 +45,6 @@ CREATE TABLE `goals` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `goals`
---
-
-INSERT INTO `goals` (`id`, `user_id`, `period`, `hours`, `created_at`) VALUES
-(1, 2, 'semana', 60, '2026-01-02 12:46:41'),
-(3, 1, 'semana', 20, '2026-01-02 13:15:51');
-
 -- --------------------------------------------------------
 
 --
@@ -68,15 +60,6 @@ CREATE TABLE `plans` (
   `status` enum('pendente','concluido') DEFAULT 'pendente'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Despejando dados para a tabela `plans`
---
-
-INSERT INTO `plans` (`id`, `user_id`, `type`, `description`, `created_at`, `status`) VALUES
-(13, 2, 'semanal', 'php', '2026-01-02 13:08:03', 'pendente'),
-(20, 1, 'semanal', 'php', '2026-01-02 13:52:44', 'pendente'),
-(21, 1, 'semanal', 'c#', '2026-01-02 13:52:50', 'pendente');
-
 -- --------------------------------------------------------
 
 --
@@ -91,22 +74,6 @@ CREATE TABLE `study_logs` (
   `study_date` date NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Despejando dados para a tabela `study_logs`
---
-
-INSERT INTO `study_logs` (`id`, `user_id`, `subject`, `hours`, `study_date`, `created_at`) VALUES
-(1, 1, 'Estudo Geral', 2.00, '2025-12-30', '2025-12-30 14:31:50'),
-(2, 1, 'Estudo Geral', 2.00, '2026-01-02', '2026-01-02 12:40:42'),
-(3, 1, 'Estudo Geral', 2.00, '2026-01-02', '2026-01-02 12:41:17'),
-(4, 2, 'Estudo Geral', 4.00, '2026-01-02', '2026-01-02 12:46:53'),
-(5, 2, 'Estudo Geral', 1.00, '2026-01-01', '2026-01-02 12:47:00'),
-(6, 2, 'Estudo Geral', 9.00, '2025-12-02', '2026-01-02 12:47:13'),
-(7, 2, 'Estudo Geral', 50.00, '2026-01-03', '2026-01-02 12:47:50'),
-(8, 2, 'Estudo Geral', 2.00, '2025-12-02', '2026-01-02 12:48:12'),
-(9, 2, 'Estudo Geral', 25.00, '2026-02-02', '2026-01-02 12:52:37'),
-(10, 2, 'Estudo Geral', 14.00, '2026-01-02', '2026-01-02 13:04:49');
 
 -- --------------------------------------------------------
 
@@ -126,13 +93,6 @@ CREATE TABLE `users` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Despejando dados para a tabela `users`
---
-INSERT INTO `users` (`id`, `username`, `email`, `password`, `role`, `created_at`, `updated_at`) VALUES
-(1, 'gustavo', 'gustavo@gmail.com', '$2y$10$hnTbZC8rxtc.t7i4cd9yBe6TOy2hK.9Bj85DaFlKmWsIMEiiIf1jC', 'user', '2025-12-30 14:26:01', '2026-01-02 13:52:26'),
-(2, 'Roberto', 'pedro@gmail.com', '$2y$10$oX2w.jLe0La6NwQWp07XuuyZANpW3BoiqjN1B99gjoU7Ax/zrWWSa', 'user', '2026-01-02 12:41:53', '2026-01-02 12:41:53');
 
 --
 -- Índices para tabelas despejadas
@@ -188,25 +148,25 @@ ALTER TABLE `contents`
 -- AUTO_INCREMENT de tabela `goals`
 --
 ALTER TABLE `goals`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de tabela `plans`
 --
 ALTER TABLE `plans`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de tabela `study_logs`
 --
 ALTER TABLE `study_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de tabela `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Restrições para tabelas despejadas
@@ -228,6 +188,14 @@ ALTER TABLE `plans`
 --
 ALTER TABLE `study_logs`
   ADD CONSTRAINT `fk_study_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+--
+-- Limite de tentativas de login e recuperação de senha
+--
+CREATE TABLE `tentativas` (
+  `chave` char(64) NOT NULL PRIMARY KEY,
+  `total` int(11) NOT NULL,
+  `inicio` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
