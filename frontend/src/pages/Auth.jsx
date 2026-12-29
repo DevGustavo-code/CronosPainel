@@ -95,7 +95,7 @@ export default function Auth({ sessao, aoMudar }) {
             <form onSubmit={aoEnviar} className="grid gap-4">
               {rota === 'login' && (
                 <>
-                  <Campo {...campo} icone={UserIcon} rotulo="Usuário" name="usuario" maxLength={20} autoComplete="username" required />
+                  <Campo {...campo} icone={UserIcon} rotulo="Usuário ou e-mail" name="usuario" maxLength={100} autoComplete="username" required />
                   <Campo {...campo} icone={LockIcon} rotulo="Senha" name="senha" type="password" minLength={6} autoComplete="current-password" required />
                   <p className="-mt-2 text-right">
                     <Link para="recuperar">Esqueceu a senha?</Link>
@@ -104,7 +104,7 @@ export default function Auth({ sessao, aoMudar }) {
               )}
               {rota === 'cadastro' && (
                 <>
-                  <Campo {...campo} icone={UserIcon} rotulo="Nome de usuário" name="usuario" minLength={3} maxLength={20} autoComplete="username" required />
+                  <Campo {...campo} icone={UserIcon} rotulo="Nome de usuário" name="usuario" minLength={3} maxLength={20} pattern="[^@]+" title="Sem o caractere @" autoComplete="username" required />
                   <Campo {...campo} icone={MailIcon} rotulo="E-mail" name="email" type="email" autoComplete="email" required />
                 </>
               )}

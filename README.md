@@ -14,7 +14,7 @@ Front-end em **React**, API em **PHP** e banco **MariaDB**, tudo rodando em **Do
 
 ## 🚀 Funcionalidades
 
-- Cadastro, login e logout
+- Cadastro, login (com usuário ou e-mail) e logout
 - Recuperação de senha por perguntas de segurança
 - Registro e exclusão de horas de estudo por matéria
 - Cronômetro de estudo que salva o tempo como registro

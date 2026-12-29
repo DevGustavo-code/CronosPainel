@@ -33,6 +33,7 @@ switch (texto($dados, 'acao')) {
 
         // mesmos limites do login, senão a conta criada não consegue entrar
         if (mb_strlen($usuario) < 3 || strlen($usuario) > 20) erro('Usuário deve ter de 3 a 20 caracteres.');
+        if (str_contains($usuario, '@'))                      erro('Usuário não pode conter @.');
         if (!filter_var($email, FILTER_VALIDATE_EMAIL))       erro('E-mail inválido.');
         if (strlen($senha) < 6)                               erro('Senha deve ter no mínimo 6 caracteres.');
         if ($senha !== texto($dados, 'confirmar'))            erro('As senhas não conferem.');

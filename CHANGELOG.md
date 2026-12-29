@@ -9,6 +9,7 @@
 - `compose.dev.yaml` para desenvolvimento
 - Documentação em `docs/`
 - Cronômetro de estudo
+- Login com usuário ou e-mail (novos nomes de usuário não podem ter `@`)
 - Sequência de dias, recorde e calendário de atividade
 - Nova tela de login, com relógio ao vivo e botão de mostrar senha
 - Visual do painel com ícones nos indicadores

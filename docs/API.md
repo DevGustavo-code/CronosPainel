@@ -29,7 +29,7 @@ Formato: `{ "erro": "mensagem" }`
 
 | `acao` | Campos | Sucesso |
 |---|---|---|
-| `login` | `usuario`, `senha` | `{ "usuario": "..." }` |
+| `login` | `usuario` (nome ou e-mail), `senha` | `{ "usuario": "..." }` |
 | `registrar` | `usuario`, `email`, `senha`, `confirmar`, `respostas` | `{ "ok": true }` |
 | `recuperar` | `email`, `respostas` | `{ "ok": true }` e libera `redefinir` |
 | `redefinir` | `senha`, `confirmar` | `{ "ok": true }` |
@@ -38,7 +38,7 @@ Formato: `{ "erro": "mensagem" }`
 `respostas` é um objeto numerado a partir de 1: `{ "1": "...", "2": "...", "3": "..." }`.
 Maiúsculas e espaços nas pontas são ignorados.
 
-Regras do cadastro: usuário de 3 a 20 caracteres, e-mail válido, senha de 6 ou mais.
+Regras do cadastro: usuário de 3 a 20 caracteres sem `@`, e-mail válido, senha de 6 ou mais.
 
 ## painel.php
 

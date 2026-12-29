@@ -1,14 +1,18 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/perguntas.php';
-// login
+// login com nome de usuário ou e-mail
 function login($usuario, $senha) {
     global $pdo;
 
-    $sql = "SELECT * FROM users WHERE username = :username LIMIT 1";
+    // se os dois baterem em contas diferentes, vale a dona do e-mail
+    $sql = "SELECT * FROM users WHERE email = :email OR username = :username
+            ORDER BY email = :preferido DESC LIMIT 1";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
-        ':username' => $usuario
+        ':email' => $usuario,
+        ':username' => $usuario,
+        ':preferido' => $usuario
     ]);
 
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
