@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
+import { ArrowRightIcon, LoaderCircleIcon, LockIcon, MailIcon, UserIcon } from 'lucide-react'
 import { Campo, CamposPerguntas } from '@/components/campo'
+import { BotaoTema, Logo } from '@/components/marca'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import Vitrine from '@/components/vitrine'
 import { enviar } from '@/lib/api'
 import { dadosDoForm } from '@/lib/form'
 
 const TELAS = {
-  login: { titulo: 'PAINEL', texto: 'Acesse sua conta para continuar', acao: 'login', botao: 'Entrar' },
-  cadastro: { titulo: 'PAINEL', texto: 'Crie sua conta gratuita', acao: 'registrar', botao: 'Cadastrar agora' },
-  recuperar: { titulo: 'RECOVER', texto: 'Responda suas perguntas de segurança.', acao: 'recuperar', botao: 'Continuar' },
-  'nova-senha': { titulo: 'NOVA SENHA', texto: 'Escolha sua nova senha.', acao: 'redefinir', botao: 'Redefinir senha' },
+  login: { titulo: 'Bem-vindo de volta', texto: 'Acesse sua conta para continuar', acao: 'login', botao: 'Entrar' },
+  cadastro: { titulo: 'Criar conta', texto: 'Crie sua conta gratuita', acao: 'registrar', botao: 'Cadastrar agora' },
+  recuperar: { titulo: 'Recuperar senha', texto: 'Responda suas perguntas de segurança.', acao: 'recuperar', botao: 'Continuar' },
+  'nova-senha': { titulo: 'Nova senha', texto: 'Escolha sua nova senha.', acao: 'redefinir', botao: 'Redefinir senha' },
 }
 
 const rotaAtual = () => {
@@ -70,67 +72,76 @@ export default function Auth({ sessao, aoMudar }) {
     }
   }
 
+  const campo = { className: 'h-11' }
+
   return (
-    <main className="flex min-h-svh items-center justify-center px-4 py-8">
-      <Card className="w-full max-w-sm [--card-spacing:--spacing(8)]">
-        <CardContent className="text-center">
-          <h1 className="text-xl font-bold tracking-widest">
-            CRONOS <span className="text-primary">{tela.titulo}</span>
-          </h1>
-          <p className="mt-1 mb-6 text-muted-foreground">{tela.texto}</p>
+    <div className="grid min-h-svh lg:grid-cols-[1.1fr_1fr]">
+      <Vitrine />
+
+      <main className="relative flex flex-col items-center justify-center px-6 py-16">
+        <BotaoTema className="absolute top-4 right-4" />
+
+        {/* a key refaz a animação e limpa os campos ao trocar de tela */}
+        <div key={rota} className="w-full max-w-sm animate-in duration-500 fade-in slide-in-from-bottom-3 motion-reduce:animate-none">
+          <Logo className="mb-8 lg:hidden" />
+          <h1 className="text-3xl font-bold">{tela.titulo}</h1>
+          <p className="mt-1 mb-8 text-muted-foreground">{tela.texto}</p>
 
           {bloqueada ? (
             <p>
               Responda as perguntas de segurança primeiro. <Link para="recuperar">Recuperar senha</Link>
             </p>
           ) : (
-            // a key limpa os campos ao trocar de tela
-            <form key={rota} onSubmit={aoEnviar} className="grid gap-4">
+            <form onSubmit={aoEnviar} className="grid gap-4">
               {rota === 'login' && (
                 <>
-                  <Campo rotulo="Usuário" name="usuario" maxLength={20} autoComplete="username" required />
-                  <Campo rotulo="Senha" name="senha" type="password" minLength={6} autoComplete="current-password" required />
+                  <Campo {...campo} icone={UserIcon} rotulo="Usuário" name="usuario" maxLength={20} autoComplete="username" required />
+                  <Campo {...campo} icone={LockIcon} rotulo="Senha" name="senha" type="password" minLength={6} autoComplete="current-password" required />
+                  <p className="-mt-2 text-right">
+                    <Link para="recuperar">Esqueceu a senha?</Link>
+                  </p>
                 </>
               )}
               {rota === 'cadastro' && (
                 <>
-                  <Campo rotulo="Nome de usuário" name="usuario" minLength={3} maxLength={20} autoComplete="username" required />
-                  <Campo rotulo="E-mail" name="email" type="email" autoComplete="email" required />
+                  <Campo {...campo} icone={UserIcon} rotulo="Nome de usuário" name="usuario" minLength={3} maxLength={20} autoComplete="username" required />
+                  <Campo {...campo} icone={MailIcon} rotulo="E-mail" name="email" type="email" autoComplete="email" required />
                 </>
               )}
               {(rota === 'cadastro' || rota === 'nova-senha') && (
                 <>
-                  <Campo rotulo="Senha" name="senha" type="password" minLength={6} autoComplete="new-password" required />
-                  <Campo rotulo="Confirmar senha" name="confirmar" type="password" minLength={6} autoComplete="new-password" required />
+                  <Campo {...campo} icone={LockIcon} rotulo="Senha" name="senha" type="password" minLength={6} autoComplete="new-password" required />
+                  <Campo {...campo} icone={LockIcon} rotulo="Confirmar senha" name="confirmar" type="password" minLength={6} autoComplete="new-password" required />
                 </>
               )}
-              {rota === 'recuperar' && <Campo rotulo="E-mail cadastrado" name="email" type="email" required />}
-              {(rota === 'cadastro' || rota === 'recuperar') && <CamposPerguntas perguntas={sessao.perguntas} />}
+              {rota === 'recuperar' && <Campo {...campo} icone={MailIcon} rotulo="E-mail cadastrado" name="email" type="email" required />}
+              {(rota === 'cadastro' || rota === 'recuperar') && <CamposPerguntas {...campo} perguntas={sessao.perguntas} />}
 
-              <Button type="submit" size="lg" disabled={enviando}>
+              <Button type="submit" size="lg" className="mt-2 h-11 text-base" disabled={enviando}>
                 {tela.botao}
+                {enviando ? <LoaderCircleIcon className="animate-spin" /> : <ArrowRightIcon />}
               </Button>
             </form>
           )}
 
           {aviso.texto && (
-            <p role="alert" className={`mt-4 ${aviso.erro ? 'text-destructive' : 'text-primary'}`}>
+            <p
+              role="alert"
+              className={`mt-4 rounded-lg px-3 py-2 ${aviso.erro ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary'}`}
+            >
               {aviso.texto}
             </p>
           )}
 
-          <div className="mt-6 grid gap-2 text-muted-foreground">
+          <p className="mt-8 text-center text-muted-foreground">
             {rota === 'login' ? (
-              <>
-                <p>Esqueceu sua senha? <Link para="recuperar">Recuperar</Link></p>
-                <p>Não tem uma conta? <Link para="cadastro">Criar conta</Link></p>
-              </>
+              <>Não tem uma conta? <Link para="cadastro">Criar conta</Link></>
             ) : (
-              <p><Link para="login">Voltar para o login</Link></p>
+              <Link para="login">Voltar para o login</Link>
             )}
-          </div>
-        </CardContent>
-      </Card>
-    </main>
+          </p>
+        </div>
+      </main>
+    </div>
   )
 }

@@ -4,6 +4,8 @@ Sistema web de produtividade e controle de estudos: registre horas, defina metas
 
 Front-end em **React**, API em **PHP** e banco **MariaDB**, tudo rodando em **Docker**.
 
+![Tela de login](docs/img/login.png)
+
 ![Painel no tema escuro](docs/img/painel-escuro.png)
 
 | Tema claro | Registro de estudo |
@@ -15,6 +17,9 @@ Front-end em **React**, API em **PHP** e banco **MariaDB**, tudo rodando em **Do
 - Cadastro, login e logout
 - Recuperação de senha por perguntas de segurança
 - Registro e exclusão de horas de estudo por matéria
+- Cronômetro de estudo que salva o tempo como registro
+- Sequência de dias estudados e recorde
+- Calendário de atividade do último ano
 - Gráfico de horas por semana, mês ou ano
 - Meta de horas para cada período
 - Lista de objetivos (criar, concluir, excluir)
@@ -59,7 +64,7 @@ Para parar: `docker compose down` (os dados são mantidos).
 ## 📈 Próximas melhorias
 
 - Envio de e-mail para recuperar a senha
-- Calendário de estudos
+- Modo Pomodoro no cronômetro
 - Categorias de matérias
 - Perfil do usuário
 - Testes automatizados

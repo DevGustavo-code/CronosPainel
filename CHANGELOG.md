@@ -8,6 +8,10 @@
 - Imagem Docker que compila o front e serve tudo na porta 8080
 - `compose.dev.yaml` para desenvolvimento
 - Documentação em `docs/`
+- Cronômetro de estudo
+- Sequência de dias, recorde e calendário de atividade
+- Nova tela de login, com relógio ao vivo e botão de mostrar senha
+- Visual do painel com ícones nos indicadores
 
 ### Alterado
 - Cadastro exige usuário de 3 a 20 caracteres, e-mail válido e senha de 6 ou mais

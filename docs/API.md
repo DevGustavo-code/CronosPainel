@@ -57,6 +57,12 @@ Regras do cadastro: usuário de 3 a 20 caracteres, e-mail válido, senha de 6 ou
 | `registros` | Até 8 itens `{ id, materia, horas, data }` |
 | `sugestoes` | Matérias já usadas |
 | `objetivos` | `[{ id, descricao, status }]`, pendentes primeiro |
+| `sequencia` | Dias seguidos com estudo até hoje ou ontem |
+| `recorde` | Maior sequência já feita |
+| `estudouHoje` | `true` se já há registro hoje |
+| `calendario` | `[{ data, horas }]` das últimas 53 semanas, começando no domingo |
+
+`sequencia`, `recorde` e `calendario` não dependem do período e ignoram registros com data futura.
 
 ### POST
 

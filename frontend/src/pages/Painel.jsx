@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
-import { CheckIcon, XIcon } from 'lucide-react'
+import {
+  CheckIcon, ClockIcon, FlameIcon, LogOutIcon, PlusIcon, TargetIcon, XIcon,
+} from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
+import Calendario from '@/components/calendario'
 import { Campo, CamposPerguntas } from '@/components/campo'
+import Cronometro from '@/components/cronometro'
+import { BotaoTema, Logo } from '@/components/marca'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle, CardAction } from '@/components/ui/card'
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
@@ -15,11 +20,6 @@ const PERIODOS = {
   semana: { nome: 'Semana', meta: 'Meta da semana', intervalo: 'nos últimos 7 dias' },
   mes: { nome: 'Mês', meta: 'Meta do mês', intervalo: 'neste mês' },
   ano: { nome: 'Ano', meta: 'Meta do ano', intervalo: 'neste ano' },
-}
-
-function alternarTema() {
-  const escuro = document.documentElement.classList.toggle('dark')
-  document.cookie = `theme=${escuro ? 'dark' : 'light'}; path=/; max-age=31536000`
 }
 
 function Bloco({ titulo, acao, className, children }) {
@@ -39,6 +39,27 @@ function Trilho({ valor }) {
     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
       <div className="h-full bg-primary" style={{ width: `${valor}%` }} />
     </div>
+  )
+}
+
+function Indicador({ icone: Icone, titulo, valor, detalhe, acao, children }) {
+  return (
+    <Card className="min-w-0 transition-shadow hover:ring-primary/40">
+      <CardContent className="flex items-start gap-3">
+        <span className="rounded-lg bg-primary/10 p-2 text-primary">
+          <Icone className="size-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-muted-foreground">{titulo}</h2>
+            {acao}
+          </div>
+          <p className="text-3xl font-bold tabular-nums">{valor}</p>
+          {children}
+          <p className="mt-1 text-muted-foreground">{detalhe}</p>
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 
@@ -140,15 +161,15 @@ export default function Painel({ usuario, perguntas, aoSair }) {
   return (
     <div className="mx-auto max-w-6xl px-5 pb-10">
       <header className="flex flex-wrap items-center justify-between gap-3 py-5">
-        <h1 className="text-lg font-bold tracking-widest">
-          CRONOS <span className="text-primary">PAINEL</span>
-        </h1>
+        <Logo />
         <div className="flex items-center gap-2">
           <span className="mr-2 text-muted-foreground max-sm:hidden">
             Olá, <strong className="text-foreground">{usuario}</strong>
           </span>
-          <Button variant="outline" onClick={alternarTema}>Tema</Button>
-          <Button variant="outline" onClick={sair}>Sair</Button>
+          <BotaoTema />
+          <Button variant="outline" onClick={sair}>
+            <LogOutIcon data-icon="inline-start" /> Sair
+          </Button>
         </div>
       </header>
 
@@ -177,38 +198,60 @@ export default function Painel({ usuario, perguntas, aoSair }) {
                 </Button>
               ))}
             </nav>
-            <Button size="lg" onClick={() => setModal('horas')}>+ Registrar estudo</Button>
+            <Button size="lg" onClick={() => setModal('horas')}>
+              <PlusIcon data-icon="inline-start" /> Registrar estudo
+            </Button>
           </div>
 
-          <section className="grid gap-4 md:grid-cols-2">
-            <Bloco titulo={`Estudado ${info.intervalo}`}>
-              <p className="text-4xl font-bold">{horas(dados.totalHoras)}</p>
-              <p className="mt-2 text-muted-foreground">
-                {dados.diasEstudo
+          <section className="grid gap-4 lg:grid-cols-3">
+            <Indicador
+              icone={ClockIcon}
+              titulo={`Estudado ${info.intervalo}`}
+              valor={horas(dados.totalHoras)}
+              detalhe={
+                dados.diasEstudo
                   ? `${dados.diasEstudo} ${dados.diasEstudo > 1 ? 'dias' : 'dia'} com estudo · média de ${horas(dados.totalHoras / dados.diasEstudo)}`
-                  : 'Nenhum estudo registrado'}
-              </p>
-            </Bloco>
-
-            <Bloco
+                  : 'Nenhum estudo registrado'
+              }
+            />
+            <Indicador
+              icone={TargetIcon}
               titulo={info.meta}
+              valor={dados.meta ? `${Math.round(progresso)}%` : '—'}
               acao={
-                <Button variant="link" onClick={() => setModal('meta')}>
+                <Button variant="link" size="xs" onClick={() => setModal('meta')}>
                   {dados.meta ? 'Alterar' : 'Definir'}
                 </Button>
               }
-            >
-              <p className="text-4xl font-bold">{dados.meta ? `${Math.round(progresso)}%` : '—'}</p>
-              <Trilho valor={progresso} />
-              <p className="mt-2 text-muted-foreground">
-                {!dados.meta
+              detalhe={
+                !dados.meta
                   ? 'Defina uma meta para acompanhar o progresso'
                   : dados.totalHoras >= dados.meta
                     ? `Meta de ${dados.meta}h alcançada!`
-                    : `Faltam ${horas(dados.meta - dados.totalHoras)} de ${dados.meta}h`}
-              </p>
-            </Bloco>
+                    : `Faltam ${horas(dados.meta - dados.totalHoras)} de ${dados.meta}h`
+              }
+            >
+              <Trilho valor={progresso} />
+            </Indicador>
+            <Indicador
+              icone={FlameIcon}
+              titulo="Sequência"
+              valor={`${dados.sequencia} ${dados.sequencia === 1 ? 'dia' : 'dias'}`}
+              detalhe={
+                !dados.sequencia
+                  ? `Estude hoje para começar · recorde: ${dados.recorde}`
+                  : dados.estudouHoje
+                    ? `Hoje já conta · recorde: ${dados.recorde}`
+                    : `Estude hoje para não perder · recorde: ${dados.recorde}`
+              }
+            />
           </section>
+
+          <Cronometro
+            usuario={usuario}
+            sugestoes={dados.sugestoes}
+            aoSalvar={(c) => salvar('registrar_estudo', c)}
+          />
 
           <section className="grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Bloco titulo={`Horas por ${dados.periodo === 'ano' ? 'mês' : 'dia'}`}>
@@ -243,6 +286,10 @@ export default function Painel({ usuario, perguntas, aoSair }) {
               </ul>
             </Bloco>
           </section>
+
+          <Bloco titulo="Atividade no último ano">
+            <Calendario dias={dados.calendario} />
+          </Bloco>
 
           <section className="grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Bloco titulo="Últimos registros">

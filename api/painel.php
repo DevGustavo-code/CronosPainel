@@ -118,6 +118,29 @@ $stmt = $pdo->prepare("SELECT id, description descricao, status FROM plans WHERE
 $stmt->execute([$user_id]);
 $objetivos = $stmt->fetchAll();
 
+// histórico completo por dia, para a sequência e o calendário
+$stmt = $pdo->prepare("SELECT study_date, SUM(hours) FROM study_logs WHERE user_id = ? AND study_date <= ? GROUP BY study_date ORDER BY study_date");
+$stmt->execute([$user_id, $hoje->format('Y-m-d')]);
+$historico = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+
+$recorde = $corrida = 0;
+$anterior = null;
+foreach (array_keys($historico) as $data) {
+    $dia = new DateTimeImmutable($data);
+    $corrida = $anterior && $anterior->modify('+1 day') == $dia ? $corrida + 1 : 1;
+    $recorde = max($recorde, $corrida);
+    $anterior = $dia;
+}
+// a sequência continua valendo se o último estudo foi ontem
+$sequencia = $anterior && $anterior >= $hoje->modify('-1 day') ? $corrida : 0;
+
+// últimas 53 semanas, começando em um domingo
+$calendario = [];
+for ($d = $hoje->modify('-' . (52 * 7 + (int)$hoje->format('w')) . ' days'); $d <= $hoje; $d = $d->modify('+1 day')) {
+    $data = $d->format('Y-m-d');
+    $calendario[] = ['data' => $data, 'horas' => (float) ($historico[$data] ?? 0)];
+}
+
 responder([
     'periodo'      => $periodo,
     'hoje'         => $hoje->format('Y-m-d'),
@@ -130,4 +153,8 @@ responder([
     'registros'    => array_map(fn($r) => [...$r, 'horas' => (float) $r['horas']], $registros),
     'sugestoes'    => $sugestoes,
     'objetivos'    => $objetivos,
+    'sequencia'    => $sequencia,
+    'recorde'      => $recorde,
+    'estudouHoje'  => isset($historico[$hoje->format('Y-m-d')]),
+    'calendario'   => $calendario,
 ]);

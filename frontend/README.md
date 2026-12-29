@@ -17,7 +17,11 @@ Para ter a API disponível, veja [DESENVOLVIMENTO.md](../docs/DESENVOLVIMENTO.md
 | `App.jsx` | Decide entre autenticação e painel |
 | `pages/Auth.jsx` | Login, cadastro, recuperação e nova senha |
 | `pages/Painel.jsx` | Painel, gráfico e modais |
-| `components/campo.jsx` | Campo com rótulo e campos das perguntas |
+| `components/campo.jsx` | Campo com rótulo, ícone e mostrar senha |
+| `components/cronometro.jsx` | Cronômetro de estudo |
+| `components/calendario.jsx` | Calendário de atividade |
+| `components/vitrine.jsx` | Painel da marca na tela de login, com o relógio |
+| `components/marca.jsx` | Logo e botão de tema |
 | `components/ui/` | Componentes do shadcn |
 | `lib/api.js` | `buscar` e `enviar` |
 | `lib/form.js` | Formulário para objeto |

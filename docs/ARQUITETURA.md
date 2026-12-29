@@ -37,5 +37,7 @@ Navegador ──> Apache (container web, porta 8080)
 - **Cálculos no servidor:** intervalo do período, horas por dia e totais saem prontos da API.
 - **Sem biblioteca de rotas:** as poucas telas usam o `#` da URL.
 - **Painel carregado sob demanda:** o login não baixa a biblioteca de gráficos.
+- **Cronômetro no navegador:** o horário de início fica no `localStorage`, por usuário. Sobrevive a recarregar ou fechar a aba, mas não passa para outro aparelho. Ao salvar, vira um registro comum (mínimo 1 minuto, máximo 24h), na data de quando foi salvo.
+- **Sequência e calendário:** calculados a cada consulta a partir de `study_logs`, sem tabela nova.
 - **Fuso fixo:** `America/Sao_Paulo`.
 - **Mesma origem:** front e API no mesmo endereço, sem CORS.
