@@ -70,7 +70,6 @@ Para parar: `docker compose down` (os dados são mantidos).
 - Modo Pomodoro no cronômetro
 - Categorias de matérias
 - Perfil do usuário
-- Testes automatizados do painel
 
 <h2>👨‍💻 Autor</h2>
 

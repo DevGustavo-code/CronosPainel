@@ -1,0 +1,49 @@
+1798639094775	geckodriver	INFO	Listening on 127.0.0.1:42999
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798639094927	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "/usr/bin/firefox" "--m ... onette" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "/tmp/rust_mozprofilebS7eNW"
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798639096216	Marionette	INFO	Marionette enabled
+1798639096476	Marionette	INFO	Listening on port 42585
+WebDriver BiDi listening on ws://127.0.0.1:43051
+Read port: 42585
+1798639096686	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+1798639101437	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798639102007	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798639102164	RemoteAgent	WARN	PollPromise timed out after 0 ms
+JavaScript error: resource://gre/actors/FormHandlerChild.sys.mjs, line 103: InvalidStateError: JSWindowActorChild.document getter: Cannot access property 'document' after actor 'FormHandler' has been destroyed
+1798639102369	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798639102647	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798639105489	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798639105710	Marionette	INFO	Stopped listening on port 42585
+console.error: RSLoader: 
+  Failed to retrieve recipes from Remote Settings
+  Message: Error: Shutdown started
+  Stack:
+    ShutdownStartedError@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:1571:5
+listener@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:741:35
+@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:306:31
+trigger@resource://gre/modules/AsyncShutdown.sys.mjs:773:23
+trigger@resource://gre/modules/AsyncShutdown.sys.mjs:811:11
+_wait@resource://gre/modules/AsyncShutdown.sys.mjs:941:15
+wait@resource://gre/modules/AsyncShutdown.sys.mjs:922:34
+observe@resource://gre/modules/AsyncShutdown.sys.mjs:573:10
+quit@chrome://remote/content/shared/Browser.sys.mjs:102:22
+quit@chrome://remote/content/marionette/driver.sys.mjs:3109:44
+dispatch@chrome://remote/content/marionette/server.sys.mjs:323:49
+execute@chrome://remote/content/marionette/server.sys.mjs:295:16
+onPacket/<@chrome://remote/content/marionette/server.sys.mjs:268:20
+onPacket@chrome://remote/content/marionette/server.sys.mjs:269:9
+_onJSONObjectReady/<@chrome://remote/content/marionette/transport.sys.mjs:493:20
+
+console.error: "Failed to re-evaluate web push recipes:" (new Error("Shutdown started", "resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs", 1571))
+JavaScript warning: http://localhost:8080/assets/Painel-Cj0F3j1S.js, line 4: Script terminated by timeout at:
+i@http://localhost:8080/assets/Painel-Cj0F3j1S.js:4:30448
+
+JavaScript error: resource://gre/modules/UrlClassifierListManager.sys.mjs, line 904: TypeError: can't access property "provider", this.tablesData[table] is undefined
+1798639106910	webdriver::server	INFO	Shutting down

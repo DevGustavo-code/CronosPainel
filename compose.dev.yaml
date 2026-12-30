@@ -1,7 +1,10 @@
-# desenvolvimento: alterações no PHP valem na hora, sem reconstruir a imagem
 services:
   web:
     volumes:
       - ./api:/var/www/app/api:ro,z
       - ./config:/var/www/app/config:ro,z
       - ./controllers:/var/www/app/controllers:ro,z
+
+  db:
+    ports:
+      - "127.0.0.1:3307:3306"

@@ -1,0 +1,34 @@
+1798638394970	geckodriver	INFO	Listening on 127.0.0.1:37301
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798638395093	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "/usr/bin/firefox" "--m ... onette" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "/tmp/rust_mozprofiles8iKz5"
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798638396471	Marionette	INFO	Marionette enabled
+1798638396795	Marionette	INFO	Listening on port 42295
+WebDriver BiDi listening on ws://127.0.0.1:46175
+Read port: 42295
+1798638397046	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+1798638402565	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798638402707	RemoteAgent	WARN	PollPromise timed out after 0 ms
+JavaScript error: resource://gre/actors/FormHandlerChild.sys.mjs, line 103: InvalidStateError: JSWindowActorChild.document getter: Cannot access property 'document' after actor 'FormHandler' has been destroyed
+1798638402913	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638403123	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+1798638418779	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638418787	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638418992	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638419195	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638419404	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638419609	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638419814	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638420019	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638420223	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638420428	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798638420589	Marionette	INFO	Stopped listening on port 42295
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+1798638421568	webdriver::server	INFO	Shutting down

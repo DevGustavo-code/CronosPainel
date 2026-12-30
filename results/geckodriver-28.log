@@ -1,0 +1,23 @@
+1798640856410	geckodriver	INFO	Listening on 127.0.0.1:51219
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798640856549	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "/usr/bin/firefox" "--m ... onette" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "/tmp/rust_mozprofileSIpvqn"
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798640857748	Marionette	INFO	Marionette enabled
+1798640858045	Marionette	INFO	Listening on port 36303
+Read port: 36303
+WebDriver BiDi listening on ws://127.0.0.1:43995
+1798640858172	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+1798640865390	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798640865675	RemoteAgent	WARN	PollPromise timed out after 0 ms
+JavaScript error: resource://gre/actors/FormHandlerChild.sys.mjs, line 103: InvalidStateError: JSWindowActorChild.document getter: Cannot access property 'document' after actor 'FormHandler' has been destroyed
+1798640865905	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798640866116	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+1798640866944	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798640867104	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+1798640867601	Marionette	INFO	Stopped listening on port 36303
+1798640869666	webdriver::server	INFO	Shutting down

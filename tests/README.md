@@ -2,7 +2,10 @@
 
 Testes de interface do Cronos Painel com [Robot Framework](https://robotframework.org/) e [SeleniumLibrary](https://robotframework.org/SeleniumLibrary/SeleniumLibrary.html). Eles abrem o Firefox e usam o sistema como uma pessoa faria.
 
-**O que é coberto:** login, recuperação de senha, cadastro e saída (15 casos, em `login.robot`).
+**O que é coberto:**
+
+- `robot/login.robot`: login, recuperação de senha, cadastro e saída (15 casos)
+- `robot/inicial.robot`: painel, com registro de estudo, tema, período, metas, cronômetro e objetivos (22 casos)
 
 ## Pré-requisitos
 
@@ -31,7 +34,7 @@ Suba o sistema, na raiz do projeto:
 docker compose up -d --build
 ```
 
-Os testes CT004 a CT009 e o CT012 usam uma conta fixa. Crie-a **uma vez**, em <http://localhost:8080/#/cadastro>:
+No `login.robot`, os testes CT004 a CT009 e o CT012 usam uma conta fixa. Crie-a **uma vez**, em <http://localhost:8080/#/cadastro>:
 
 | Campo | Valor |
 |---|---|
@@ -44,17 +47,25 @@ Os testes CT004 a CT009 e o CT012 usam uma conta fixa. Crie-a **uma vez**, em <h
 
 Sem essa conta, CT004, CT005 e CT012 falham, e CT007 a CT009 passam sem testar de fato a resposta errada.
 
+O `inicial.robot` usa outra conta. Crie-a também **uma vez**, com usuário `QA_teste` e senha `123456` (e-mail e respostas de segurança à sua escolha).
+
 ## Execução
 
 Dentro de `tests/`:
 
 ```bash
-robot -d resultados login.robot                  # todos os testes
-robot -d resultados -t "CT010*" login.robot      # um teste
-robot -d resultados -t "CT01*" login.robot       # CT010 a CT015
+robot -d resultados robot/                             # todos os testes
+robot -d resultados robot/login.robot                  # só o login
+robot -d resultados robot/inicial.robot                # só o painel
+robot -d resultados -t "CT009*" robot/inicial.robot    # um teste
+robot -d resultados -t "CT01*" robot/inicial.robot     # CT010 a CT019
 ```
 
-Para rodar sem abrir janela, troque `firefox` por `headlessfirefox` na linha `Suite Setup`.
+Para rodar sem abrir janela, use `MOZ_HEADLESS=1` antes do comando:
+
+```bash
+MOZ_HEADLESS=1 robot -d resultados robot/
+```
 
 ## Resultados
 
@@ -98,6 +109,37 @@ Ficam em `resultados/`, que não vai para o git.
 | CT014 | Entrar na conta nova com o e-mail | Painel com "Olá," |
 | CT015 | Clicar em "Sair" | Volta para "Bem-vindo de volta" |
 
+### Painel (`inicial.robot`)
+
+| Caso | Cenário | Resultado esperado |
+|---|---|---|
+| CT001 | Registrar estudo | Matéria aparece em "Por matéria" |
+| CT002 | Cancelar o registro de estudo | Botão "Cancelar" do modal é acionado |
+| CT003 | Registrar em data futura | Modal continua aberto |
+| CT004 | Registrar em data passada | Matéria aparece em "Por matéria" |
+| CT005 | Trocar o tema e voltar | Tema muda e volta ao inicial |
+| CT006 | Trocar o período | Botão do período fica marcado |
+| CT007 | Definir metas de mês, ano e semana | Modal fecha após salvar |
+| CT008 | Cancelar a definição de metas | Modal fecha |
+| CT009 | Cronometrar mais de 1 minuto e salvar | "0h01 de ... registrado." |
+| CT010 | Cronômetro sem tempo | `00:00:00`, "Salvar" e "Zerar" desabilitados |
+| CT011 | Iniciar, pausar e continuar | Tempo para na pausa e volta a contar |
+| CT012 | Recarregar com o cronômetro ligado | Continua contando |
+| CT013 | Salvar menos de 1 minuto | "Estude pelo menos 1 minuto antes de salvar." |
+| CT014 | Zerar, cancelando e depois confirmando | Mantém o tempo; depois zera |
+| CT015 | Salvar mais de 6 horas e cancelar | Pede confirmação e mantém o tempo |
+| CT016 | Excluir um registro | Registro some |
+| CT017 | Cancelar a exclusão | Registro continua |
+| CT018 | Registrar sem matéria | Campo marcado como inválido |
+| CT019 | Adicionar e excluir objetivo | Objetivo aparece e some |
+| CT020 | Concluir objetivo | Objetivo fica riscado |
+| CT021 | Definir meta | Valor aparece no painel |
+| CT022 | Gráfico e calendário | Aparecem com o estudo registrado |
+
+O CT009 espera 61 segundos de verdade. Os casos CT013 a CT015 gravam o tempo direto no `localStorage`, sem esperar.
+
+As keywords do painel ficam em `resources/inicial.resource`.
+
 ## Como o `login.robot` é organizado
 
 | Seção | Conteúdo |
@@ -107,7 +149,7 @@ Ficam em `resultados/`, que não vai para o git.
 | `Keywords` | Ações reaproveitadas |
 | `Test Cases` | Os casos CT |
 
-O navegador abre uma vez (`Suite Setup`) e fecha no fim (`Suite Teardown`). Antes de cada caso, `Ir para o login` apaga os cookies, para nenhum teste herdar a sessão do anterior.
+O navegador abre uma vez (`Suite Setup`) e fecha no fim (`Suite Teardown`). Antes de cada caso, `Ir para o login` apaga os cookies, para nenhum teste herdar a sessão do anterior. O `inicial.robot` é diferente: antes de cada caso ele recarrega o painel e só faz login se não houver sessão.
 
 | Keyword | O que faz | Argumentos |
 |---|---|---|
@@ -129,12 +171,17 @@ O navegador abre uma vez (`Suite Setup`) e fecha no fim (`Suite Teardown`). Ante
 | Cadastro, recuperação | E-mail | `name:email` |
 | Cadastro, recuperação | Perguntas | `name:resposta1` a `name:resposta3` |
 | Painel | Sair | `xpath://button[normalize-space()='Sair']` |
+| Painel | Tempo do cronômetro | `css:p[role="timer"]` |
+| Painel | Matéria do cronômetro | `css:input[aria-label="Matéria do cronômetro"]` |
+| Painel | Zerar cronômetro | `css:button[aria-label="Zerar cronômetro"]` |
+| Painel | Novo objetivo | `css:input[aria-label="Novo objetivo"]` |
+| Painel | Excluir registro | `css:button[aria-label="Excluir registro de <matéria>"]` |
 
 Links e botões podem ser localizados pelo texto: `Click Link    Criar conta`, `Click Button    Entrar`.
 
 ## Escrevendo novos testes
 
-1. Nomeie como `CT016 - comportamento esperado`.
+1. Nomeie como `CTnnn - comportamento esperado`, seguindo a numeração do arquivo.
 2. Separe comandos e argumentos com **4 espaços**.
 3. A keyword faz a ação; o teste confere o resultado.
 4. Todo teste termina com uma conferência (`Wait Until ...`). Sem isso, o próximo pode começar antes de o sistema responder.
@@ -154,7 +201,7 @@ Links e botões podem ser localizados pelo texto: `Click Link    Criar conta`, `
 
 ## Limite de tentativas
 
-O sistema bloqueia por 15 minutos quem insiste demais. Rodando a suíte inteira cerca de 6 vezes nesse intervalo, o limite é atingido e testes corretos passam a falhar. Para zerar, na raiz do projeto:
+O sistema bloqueia por 15 minutos quem insiste demais. São 50 logins por IP nesse intervalo, contando os que deram certo. Por isso o `inicial.robot` faz login uma vez e reaproveita a sessão. Rodando a suíte inteira cerca de 6 vezes nesse intervalo, o limite é atingido e testes corretos passam a falhar. Para zerar, na raiz do projeto:
 
 ```bash
 docker compose exec -T db mariadb -ucronos -pcronos cronos -e "DELETE FROM tentativas"
@@ -172,7 +219,7 @@ Rode os testes apenas em um ambiente local ou de testes: eles criam contas e red
 
 ## Ainda não coberto
 
-- Painel: registro de estudo, cronômetro, metas e objetivos
+- Painel: aviso para cadastrar perguntas de segurança (só aparece em contas antigas)
 - Campos obrigatórios vazios e nome de usuário com `@`
 - Bloqueio por excesso de tentativas
 - Execução automática em CI
