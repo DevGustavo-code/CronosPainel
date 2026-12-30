@@ -1,0 +1,25 @@
+1798640418072	geckodriver	INFO	Listening on 127.0.0.1:35479
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798640418205	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "/usr/bin/firefox" "--m ... onette" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "/tmp/rust_mozprofileDmp9PB"
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798640419507	Marionette	INFO	Marionette enabled
+1798640419771	Marionette	INFO	Listening on port 45571
+WebDriver BiDi listening on ws://127.0.0.1:46373
+Read port: 45571
+1798640419922	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+console.error: (new TypeError("can't access property \"documentURI\", this.manager is null", "resource:///actors/LinkHandlerParent.sys.mjs", 256))
+1798640425568	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798640426342	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798640426574	RemoteAgent	WARN	PollPromise timed out after 0 ms
+JavaScript error: resource://gre/actors/FormHandlerChild.sys.mjs, line 103: InvalidStateError: JSWindowActorChild.document getter: Cannot access property 'document' after actor 'FormHandler' has been destroyed
+1798640426783	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798640427003	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+1798640427773	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798640427845	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798640428319	Marionette	INFO	Stopped listening on port 45571
+1798640430110	webdriver::server	INFO	Shutting down

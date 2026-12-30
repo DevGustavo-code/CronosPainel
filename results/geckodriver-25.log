@@ -1,0 +1,24 @@
+1798639983094	geckodriver	INFO	Listening on 127.0.0.1:44357
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798639983237	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "/usr/bin/firefox" "--m ... onette" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "/tmp/rust_mozprofilea53ZIl"
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798639984569	Marionette	INFO	Marionette enabled
+1798639984848	Marionette	INFO	Listening on port 44189
+WebDriver BiDi listening on ws://127.0.0.1:40647
+Read port: 44189
+1798639985096	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+1798639991331	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798639991488	RemoteAgent	WARN	PollPromise timed out after 0 ms
+JavaScript error: resource://gre/actors/FormHandlerChild.sys.mjs, line 103: InvalidStateError: JSWindowActorChild.document getter: Cannot access property 'document' after actor 'FormHandler' has been destroyed
+1798639991703	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798639991915	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798639992357	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798639992376	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+1798639992900	Marionette	INFO	Stopped listening on port 44189
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+console.warn: AboutNewTabResourceMapping: "updateAddonStateDeferredTask cancelled on application shutdown"
+1798639995088	webdriver::server	INFO	Shutting down

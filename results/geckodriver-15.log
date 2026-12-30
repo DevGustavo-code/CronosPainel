@@ -1,0 +1,24 @@
+1798634062775	geckodriver	INFO	Listening on 127.0.0.1:57987
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798634062890	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "/usr/bin/firefox" "--m ... onette" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "/tmp/rust_mozprofileEFcp21"
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798634064054	Marionette	INFO	Marionette enabled
+1798634064352	Marionette	INFO	Listening on port 34197
+WebDriver BiDi listening on ws://127.0.0.1:35939
+Read port: 34197
+1798634064475	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+console.error: (new TypeError("can't access property \"documentURI\", this.manager is null", "resource:///actors/LinkHandlerParent.sys.mjs", 256))
+1798634069141	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798634069834	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798634069970	RemoteAgent	WARN	PollPromise timed out after 0 ms
+JavaScript error: resource://gre/actors/FormHandlerChild.sys.mjs, line 103: InvalidStateError: JSWindowActorChild.document getter: Cannot access property 'document' after actor 'FormHandler' has been destroyed
+1798634070193	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798634070518	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+1798634071242	Marionette	INFO	Stopped listening on port 34197
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+console.warn: AboutNewTabResourceMapping: "updateAddonStateDeferredTask cancelled on application shutdown"
+1798634072971	webdriver::server	INFO	Shutting down

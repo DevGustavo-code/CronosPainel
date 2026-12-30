@@ -1,0 +1,51 @@
+1798641758800	geckodriver	INFO	Listening on 127.0.0.1:34577
+1798641758981	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "/usr/bin/firefox" "--m ... onette" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "/tmp/rust_mozprofile3OI6l5"
+1798641761777	Marionette	INFO	Marionette enabled
+1798641762317	Marionette	INFO	Listening on port 34405
+WebDriver BiDi listening on ws://127.0.0.1:42065
+Read port: 34405
+1798641762566	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+1798641778968	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798641781961	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798641782424	RemoteAgent	WARN	PollPromise timed out after 0 ms
+JavaScript error: resource://gre/actors/FormHandlerChild.sys.mjs, line 103: InvalidStateError: JSWindowActorChild.document getter: Cannot access property 'document' after actor 'FormHandler' has been destroyed
+1798641782859	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798641783162	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798641783412	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798641783636	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798641795379	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798641799218	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+1798641803504	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798641803627	Marionette	INFO	Stopped listening on port 34405
+console.error: RSLoader: 
+  Failed to retrieve recipes from Remote Settings
+  Message: Error: Shutdown started
+  Stack:
+    ShutdownStartedError@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:1571:5
+#throwDuringShutdown@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:1142:13
+#raceShutdown@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:737:30
+getRecipesFromCollection@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:789:41
+getRecipesFromAllCollections@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:645:39
+observe@resource://gre/modules/AsyncShutdown.sys.mjs:588:17
+quit@chrome://remote/content/shared/Browser.sys.mjs:102:22
+quit@chrome://remote/content/marionette/driver.sys.mjs:3109:44
+dispatch@chrome://remote/content/marionette/server.sys.mjs:323:49
+execute@chrome://remote/content/marionette/server.sys.mjs:295:16
+onPacket/<@chrome://remote/content/marionette/server.sys.mjs:268:20
+onPacket@chrome://remote/content/marionette/server.sys.mjs:269:9
+_onJSONObjectReady/<@chrome://remote/content/marionette/transport.sys.mjs:493:20
+
+console.error: "Failed to re-evaluate web push recipes:" (new Error("Shutdown started", "resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs", 1571))
+console.error: AboutNewTabResourceMapping: "train-hop add-on install failure: Error: Failed to install xpi from https://archive.mozilla.org/pub/system-addons/newtab/newtab-164.0.0-build1/newtab.xpi"
+console.error: (new AbortError("IndexedDB: main/widget-generation getLastModified() IndexedDB:  execute() A request was aborted, for example through a call to IDBTransaction.abort.", "resource://services-settings/IDBHelpers.sys.mjs", 16))
+1798641806018	webdriver::server	INFO	Shutting down

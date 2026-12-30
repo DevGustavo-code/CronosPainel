@@ -1,0 +1,127 @@
+1798644618963	geckodriver	INFO	Listening on 127.0.0.1:50349
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798644619176	mozrunner::runner	INFO	Running command: MOZ_CRASHREPORTER="1" MOZ_CRASHREPORTER_NO_REPORT="1" MOZ_CRASHREPORTER_SHUTDOWN="1" "/usr/bin/firefox" "--m ... onette" "--remote-debugging-port" "0" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "/tmp/rust_mozprofileL7FvHx"
+restorecon: SELinux: Could not get canonical path for /home/gustavoNexZtech/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+1798644620817	Marionette	INFO	Marionette enabled
+1798644621158	Marionette	INFO	Listening on port 38839
+WebDriver BiDi listening on ws://127.0.0.1:36343
+Read port: 38839
+1798644621278	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+1798644626513	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644627131	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798644627293	RemoteAgent	WARN	PollPromise timed out after 0 ms
+JavaScript error: resource://gre/actors/FormHandlerChild.sys.mjs, line 103: InvalidStateError: JSWindowActorChild.document getter: Cannot access property 'document' after actor 'FormHandler' has been destroyed
+1798644627504	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644627742	RemoteAgent	WARN	PollPromise timed out after 0 ms
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+console.error: "Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay"
+console.error: "Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout"
+console.error: "Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore"
+console.error: "Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy"
+[WARN  glean_core::core] failed to clear internal client info storage: An Rkv error occurred: key/value pair not found
+[WARN  glean_core::core] failed to clear internal client info storage: An Rkv error occurred: key/value pair not found
+console.warn: LoginRecipes: "Falling back to a synchronous message for: http://localhost:8080."
+1798644690329	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644690416	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644690622	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644690832	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644691037	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644691243	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644691450	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644691656	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644691861	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644692066	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644692271	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644692479	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644692686	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644692890	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644693096	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644693301	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644693508	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644693714	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644693919	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644694125	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644694330	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644694536	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644694740	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644694946	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644695151	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644695357	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644695562	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644695767	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644695973	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644696178	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644696383	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644696589	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644696793	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644696997	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644697203	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644697408	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644697611	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644697816	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644698022	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644698229	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644698436	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644698645	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644698852	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644699058	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644699264	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644699469	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644699676	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644699881	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644700089	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644700296	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644700503	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644700713	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644700919	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644701125	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644701330	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644701535	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644701741	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644701946	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644702151	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644702358	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644702562	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644702770	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644702977	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644703182	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644703388	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644703594	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644703800	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644704004	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644704208	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644704413	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644704618	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644704825	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644705030	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644705235	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644705442	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644705649	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644705855	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644706058	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644706263	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644706469	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644706675	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644706879	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644707084	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644707290	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644707496	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644707703	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644707909	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644708113	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644708318	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644708523	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644708727	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644708934	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644709139	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644709343	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644709548	RemoteAgent	WARN	PollPromise timed out after 0 ms
+1798644709724	Marionette	INFO	Stopped listening on port 38839
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+1798644710874	webdriver::server	INFO	Shutting down

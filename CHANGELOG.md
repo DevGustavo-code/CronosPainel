@@ -8,6 +8,7 @@
 - Imagem Docker que compila o front e serve tudo na porta 8080
 - `compose.dev.yaml` para desenvolvimento
 - Documentação em `docs/`
+- Testes de interface com Robot Framework em `tests/`, para o login e o painel
 - Cronômetro de estudo
 - Login com usuário ou e-mail (novos nomes de usuário não podem ter `@`)
 - Sequência de dias, recorde e calendário de atividade
