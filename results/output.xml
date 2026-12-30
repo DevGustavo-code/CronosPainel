@@ -1,106 +1,154 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.15.3 on linux)" generated="2026-12-29T13:14:33.016082" rpa="false" schemaversion="5">
+<robot generator="Robot 7.5.1 (Python 3.15.3 on linux)" generated="2026-12-30T10:13:13.238358" rpa="false" schemaversion="5">
 <suite id="s1" name="CronosPainel" source="/home/gustavoNexZtech/Documentos/CronosPainel">
 <suite id="s1-s1" name="Tests" source="/home/gustavoNexZtech/Documentos/CronosPainel/tests">
-<suite id="s1-s1-s1" name="Login" source="/home/gustavoNexZtech/Documentos/CronosPainel/tests/login.robot">
+<suite id="s1-s1-s1" name="Robot" source="/home/gustavoNexZtech/Documentos/CronosPainel/tests/robot">
+<suite id="s1-s1-s1-s1" name="Inicial" source="/home/gustavoNexZtech/Documentos/CronosPainel/tests/robot/inicial.robot">
 <kw name="Open Browser" owner="SeleniumLibrary" type="SETUP">
-<msg time="2026-12-29T13:14:33.629835" level="INFO">Opening browser 'firefox' to base url 'http://localhost:8080'.</msg>
+<msg time="2026-12-30T10:13:13.908352" level="INFO">Opening browser 'firefox' to base url 'http://localhost:8080'.</msg>
 <arg>${URL}</arg>
 <arg>firefox</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-29T13:14:33.628558" elapsed="5.799105"/>
+<status status="PASS" start="2026-12-30T10:13:13.907147" elapsed="5.983267"/>
 </kw>
-<test id="s1-s1-s1-t1" name="CT006 - Alterando senha com email incoreto" line="68">
-<kw name="Ir para o login" type="SETUP">
+<test id="s1-s1-s1-s1-t1" name="CT001 - Registar estudo" line="8">
+<kw name="Ir para a tela inicial" owner="inicial" type="SETUP">
+<kw name="Ir para o login" owner="login">
 <kw name="Delete All Cookies" owner="SeleniumLibrary">
 <doc>Deletes all cookies.</doc>
-<status status="PASS" start="2026-12-29T13:14:39.446477" elapsed="0.019990"/>
+<status status="PASS" start="2026-12-30T10:13:19.916473" elapsed="0.012146"/>
 </kw>
 <kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-12-29T13:14:39.469404" level="INFO">Opening url 'http://localhost:8080/#/login'</msg>
+<msg time="2026-12-30T10:13:19.930080" level="INFO">Opening url 'http://localhost:8080/#/login'</msg>
 <arg>${URL}/#/login</arg>
 <doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-12-29T13:14:39.467079" elapsed="0.122473"/>
+<status status="PASS" start="2026-12-30T10:13:19.929276" elapsed="0.158526"/>
 </kw>
 <kw name="Reload Page" owner="SeleniumLibrary">
 <doc>Simulates user reloading page.</doc>
-<status status="PASS" start="2026-12-29T13:14:39.590160" elapsed="0.526910"/>
+<status status="PASS" start="2026-12-30T10:13:20.088628" elapsed="0.500242"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>name:usuario</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-29T13:14:40.117778" elapsed="0.398868"/>
+<status status="PASS" start="2026-12-30T10:13:20.589512" elapsed="0.398595"/>
 </kw>
-<status status="PASS" start="2026-12-29T13:14:39.442711" elapsed="1.074389"/>
+<status status="PASS" start="2026-12-30T10:13:19.914952" elapsed="1.073703"/>
 </kw>
-<kw name="Alterar Senha com valores incorretos">
-<kw name="Click Link" owner="SeleniumLibrary">
-<msg time="2026-12-29T13:14:40.521039" level="INFO">Clicking link 'Esqueceu a senha?'.</msg>
-<arg>Esqueceu a senha?</arg>
-<doc>Clicks a link identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-29T13:14:40.519726" elapsed="0.136922"/>
-</kw>
-<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>name:email</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-29T13:14:40.660088" elapsed="0.037654"/>
-</kw>
+<kw name="Fazer Login" owner="login">
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-29T13:14:40.700125" level="INFO">Typing text 'vasco@gmail.com' into text field 'name:email'.</msg>
-<arg>name:email</arg>
-<arg>${email}</arg>
+<msg time="2026-12-30T10:13:20.991189" level="INFO">Typing text 'QA_teste' into text field 'name:usuario'.</msg>
+<arg>name:usuario</arg>
+<arg>${usuario}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-29T13:14:40.698779" elapsed="0.090878"/>
+<status status="PASS" start="2026-12-30T10:13:20.990473" elapsed="0.120501"/>
 </kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-29T13:14:40.790924" level="INFO">Typing text 'Rex' into text field 'name:resposta1'.</msg>
-<arg>name:resposta1</arg>
-<arg>${pet}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-29T13:14:40.790118" elapsed="0.111025"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-29T13:14:40.904727" level="INFO">Typing text 'Fordlandia' into text field 'name:resposta2'.</msg>
-<arg>name:resposta2</arg>
-<arg>${cidade}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-29T13:14:40.902783" elapsed="0.150336"/>
-</kw>
-<kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-29T13:14:41.054791" level="INFO">Typing text 'Ford' into text field 'name:resposta3'.</msg>
-<arg>name:resposta3</arg>
-<arg>${escola}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-29T13:14:41.053800" elapsed="0.073738"/>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-30T10:13:21.113590" level="INFO">Typing password into text field 'name:senha'.</msg>
+<msg time="2026-12-30T10:13:21.152324" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>name:senha</arg>
+<arg>${senha}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-30T10:13:21.111757" elapsed="0.074649"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-29T13:14:41.132364" level="INFO">Clicking button 'Continuar'.</msg>
-<arg>Continuar</arg>
+<msg time="2026-12-30T10:13:21.188417" level="INFO">Clicking button 'Entrar'.</msg>
+<arg>Entrar</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-29T13:14:41.128526" elapsed="0.305913"/>
+<status status="PASS" start="2026-12-30T10:13:21.187203" elapsed="0.244234"/>
 </kw>
-<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
-<arg>E-mail ou respostas incorretos.</arg>
-<doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-29T13:14:41.435080" elapsed="0.017566"/>
+<arg>${login}</arg>
+<arg>${senha}</arg>
+<status status="PASS" start="2026-12-30T10:13:20.989325" elapsed="0.442705"/>
 </kw>
-<arg>vasco@gmail.com</arg>
-<arg>Rex</arg>
-<arg>Fordlandia</arg>
-<arg>Ford</arg>
-<status status="PASS" start="2026-12-29T13:14:40.518098" elapsed="0.935774"/>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:nav[aria-label="Período"]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-30T10:13:21.432805" elapsed="1.157432"/>
 </kw>
-<status status="PASS" start="2026-12-29T13:14:39.429545" elapsed="2.024982"/>
+<arg>QA_teste</arg>
+<arg>123456</arg>
+<status status="PASS" start="2026-12-30T10:13:19.911876" elapsed="2.678817"/>
+</kw>
+<kw name="Registrar estudo" owner="inicial">
+<kw name="Gerar materia e hora" owner="inicial">
+<kw name="Generate Random String" owner="String">
+<msg time="2026-12-30T10:13:22.599522" level="INFO">${materia} = STEDuibS</msg>
+<var>${materia}</var>
+<arg>8</arg>
+<doc>Generates a string with a desired `length` from the given `chars`.</doc>
+<status status="PASS" start="2026-12-30T10:13:22.598349" elapsed="0.001554"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-30T10:13:22.605891" level="INFO">${horas} = 8</msg>
+<var>${horas}</var>
+<arg>random.randint(1, 8)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-30T10:13:22.600766" elapsed="0.005535"/>
+</kw>
+<return>
+<value>${materia}</value>
+<value>${horas}</value>
+<status status="PASS" start="2026-12-30T10:13:22.606824" elapsed="0.000413"/>
+</return>
+<msg time="2026-12-30T10:13:22.610716" level="INFO">${materia} = STEDuibS</msg>
+<msg time="2026-12-30T10:13:22.611530" level="INFO">${horas} = 8</msg>
+<var>${materia}</var>
+<var>${horas}</var>
+<status status="PASS" start="2026-12-30T10:13:22.597152" elapsed="0.014828"/>
+</kw>
+<kw name="Abrir modal Registrar estudo" owner="inicial">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-30T10:13:22.616366" level="INFO">Clicking button 'xpath://button[normalize-space()='Registrar estudo']'.</msg>
+<arg>xpath://button[normalize-space()='Registrar estudo']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-30T10:13:22.615231" elapsed="0.612102"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>name:materia</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-30T10:13:23.228215" elapsed="0.164882"/>
+</kw>
+<status status="PASS" start="2026-12-30T10:13:22.612835" elapsed="0.783430"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-30T10:13:23.399733" level="INFO">Typing text 'STEDuibS' into text field 'name:materia'.</msg>
+<arg>name:materia</arg>
+<arg>${materia}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-30T10:13:23.397133" elapsed="0.250063"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-30T10:13:23.648978" level="INFO">Typing text '8' into text field 'name:horas'.</msg>
+<arg>name:horas</arg>
+<arg>${horas}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-30T10:13:23.647914" elapsed="0.334875"/>
+</kw>
+<kw name="Salvar no modal Registrar estudo" owner="inicial">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-30T10:13:23.987391" level="INFO">Clicking button 'xpath://*[@role='dialog']//button[normalize-space()='Salvar']'.</msg>
+<arg>xpath://*[@role='dialog']//button[normalize-space()='Salvar']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-30T10:13:23.985689" elapsed="0.348646"/>
+</kw>
+<status status="PASS" start="2026-12-30T10:13:23.984338" elapsed="0.354930"/>
+</kw>
+<status status="PASS" start="2026-12-30T10:13:22.594725" elapsed="1.744975"/>
+</kw>
+<status status="PASS" start="2026-12-30T10:13:19.891205" elapsed="4.455946"/>
 </test>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-29T13:14:41.465985" elapsed="1.922583"/>
+<status status="PASS" start="2026-12-30T10:13:24.475090" elapsed="1.200904"/>
 </kw>
-<status status="PASS" start="2026-12-29T13:14:33.149691" elapsed="10.239139"/>
+<status status="PASS" start="2026-12-30T10:13:13.361557" elapsed="12.314820"/>
 </suite>
-<status status="PASS" start="2026-12-29T13:14:33.139812" elapsed="10.254671"/>
+<status status="PASS" start="2026-12-30T10:13:13.345717" elapsed="12.336926"/>
 </suite>
-<status status="PASS" start="2026-12-29T13:14:33.030999" elapsed="10.369050"/>
+<status status="PASS" start="2026-12-30T10:13:13.336798" elapsed="12.351731"/>
+</suite>
+<status status="PASS" start="2026-12-30T10:13:13.248089" elapsed="12.457820"/>
 </suite>
 <statistics>
 <total>
@@ -111,7 +159,8 @@
 <suite>
 <stat name="CronosPainel" id="s1" pass="1" fail="0" skip="0">CronosPainel</stat>
 <stat name="Tests" id="s1-s1" pass="1" fail="0" skip="0">CronosPainel.Tests</stat>
-<stat name="Login" id="s1-s1-s1" pass="1" fail="0" skip="0">CronosPainel.Tests.Login</stat>
+<stat name="Robot" id="s1-s1-s1" pass="1" fail="0" skip="0">CronosPainel.Tests.Robot</stat>
+<stat name="Inicial" id="s1-s1-s1-s1" pass="1" fail="0" skip="0">CronosPainel.Tests.Robot.Inicial</stat>
 </suite>
 </statistics>
 <errors>
